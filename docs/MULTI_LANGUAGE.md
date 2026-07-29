@@ -2,6 +2,8 @@
 
 **mcp-bastion-suite** is the multi-language connector layer on top of [MCP-Bastion](https://github.com/vaquarkhan/MCP-Bastion) / [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/) (PyPI). Non-Python teams share `bastion.yaml` and native adapters; the engine is never vendored.
 
+![Architecture](./images/architecture-suite.svg)
+
 ## Architecture
 
 ```
@@ -18,6 +20,10 @@
                              ▼
      MCP server (Spring, Nest, FastAPI, .NET, Rust, Go, …)
 ```
+
+![Multi-language](./images/multi-language-suite.svg)
+
+Realistic CRM sample data for every pack: [examples/_shared/data](../examples/_shared/data/).
 
 ## Same Bastion features — every language
 

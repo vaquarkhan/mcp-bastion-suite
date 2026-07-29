@@ -1,43 +1,51 @@
 # Tutorial: Java
 
-The Java adapter shells out to `mcp-bastion-suite`, which uses **mcp-bastion-python** from PyPI. Runtime enforcement for non-Python MCP servers typically uses the Bastion **proxy/sidecar**; Java validates policy and drives CLI workflows natively.
+**Engine:** PyPI `mcp-bastion-python` · **Example:** [examples/frameworks/java](../../examples/frameworks/java/)
 
-## 1. Install PyPI engine + suite CLI
+The Java adapter shells out to `mcp-bastion-suite`. Runtime enforcement uses Bastion **proxy/sidecar**. Sample CRM data: `data/support_desk.json`.
+
+## 1. Install
 
 ```bash
 pip install "mcp-bastion-python>=3.3.1,<4"
-pip install -e .
+pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 mcp-bastion-suite --version
 ```
 
-## 2. Build the adapter
+## 2. Validate + scan (CI-friendly)
 
 ```bash
-cd adapters/java
-mvn -q -DskipTests package
+cd examples/frameworks/java
+mcp-bastion-suite validate --config bastion.yaml
+mcp-bastion-suite scan data/tools.json --format json -o .bastion/scan/tools.json
 ```
 
-## 3. Use from Java
+## 3. Java adapter
+
+```bash
+cd adapters/java && mvn -q -DskipTests package
+```
 
 ```java
 import io.github.vaquarkhan.mcpbastionsuite.BastionSuite;
 import java.nio.file.Path;
 
 BastionSuite suite = new BastionSuite(Path.of("bastion.yaml"));
-int code = suite.validate();
 System.out.println(suite.versionOutput());
-System.out.println(BastionSuite.engineUpgradeHint());
+if (suite.validate() != 0) throw new IllegalStateException("policy invalid");
 ```
 
-## 4. Protect a Java MCP server
+## 4. Protect a Java MCP with real tools
 
-1. Run upstream MCP (your Spring / Quarkus / custom server) on loopback.
-2. Run Bastion proxy from PyPI:
+Expose tools matching `data/tools.json` (`get_customer`, `list_tickets`, …) on loopback `:9000`, then:
 
 ```bash
-mcp-bastion-suite serve --config bastion.yaml --proxy http://127.0.0.1:9000/mcp --http 8080
+mcp-bastion-suite serve --config bastion.yaml \
+  --proxy http://127.0.0.1:9000/mcp --http 8080
 ```
 
-3. Point MCP clients at the Bastion listener (`8080`), not the upstream directly.
+Point agents at `:8080`. Try `get_customer` with `cust_1001` — PII should hit Bastion redaction when enabled.
 
-Example: [examples/frameworks/java](../../examples/frameworks/java/) · [spring-boot.md](spring-boot.md) · [quarkus.md](quarkus.md).
+## Related
+
+[spring-boot.md](spring-boot.md) · [spring-ai.md](spring-ai.md) · [quarkus.md](quarkus.md) · [kotlin.md](kotlin.md)

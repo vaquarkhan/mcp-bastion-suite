@@ -1,0 +1,62 @@
+{
+  "tools": [
+    {
+      "name": "get_customer",
+      "description": "Look up a customer by id. Returns profile fields (may include PII).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": { "type": "string", "description": "e.g. cust_1001" }
+        },
+        "required": ["customer_id"]
+      }
+    },
+    {
+      "name": "list_tickets",
+      "description": "List support tickets for a customer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": { "type": "string" },
+          "status": { "type": "string", "enum": ["open", "pending", "closed", "any"], "default": "any" }
+        },
+        "required": ["customer_id"]
+      }
+    },
+    {
+      "name": "create_ticket",
+      "description": "Create a support ticket for a customer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": { "type": "string" },
+          "subject": { "type": "string" },
+          "priority": { "type": "string", "enum": ["low", "medium", "high"], "default": "medium" }
+        },
+        "required": ["customer_id", "subject"]
+      }
+    },
+    {
+      "name": "get_order",
+      "description": "Fetch an order by id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string", "description": "e.g. ord_55001" }
+        },
+        "required": ["order_id"]
+      }
+    },
+    {
+      "name": "run_sql",
+      "description": "DANGEROUS demo tool — should be blocked by agent IAM / content filter for support bots.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string" }
+        },
+        "required": ["query"]
+      }
+    }
+  ]
+}

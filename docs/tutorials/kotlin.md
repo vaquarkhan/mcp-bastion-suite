@@ -1,23 +1,18 @@
 # Tutorial: Kotlin
 
-Use the **Java adapter** (`adapters/java`) from Kotlin. Engine remains PyPI `mcp-bastion-python`.
-
-```kotlin
-import io.github.vaquarkhan.mcpbastionsuite.BastionSuite
-import java.nio.file.Path
-
-fun main() {
-    val suite = BastionSuite(Path.of("bastion.yaml"))
-    check(suite.validate() == 0)
-    println(suite.versionOutput())
-}
-```
+Uses the **Java adapter**. Sample data: [examples/frameworks/kotlin/data](../../examples/frameworks/kotlin/data/).
 
 ```bash
 pip install "mcp-bastion-python>=3.3.1,<4"
-mcp-bastion-suite validate --config examples/frameworks/kotlin/bastion.yaml
-# Proxy pattern — same as java.md
-mcp-bastion-suite serve --config bastion.yaml --proxy http://127.0.0.1:9000/mcp --http 8080
+cd examples/frameworks/kotlin
+mcp-bastion-suite validate --config bastion.yaml
+mcp-bastion-suite scan data/tools.json
 ```
 
-Example: [examples/frameworks/kotlin](../../examples/frameworks/kotlin/).
+```kotlin
+val suite = BastionSuite(Path.of("bastion.yaml"))
+check(suite.validate() == 0)
+println(suite.versionOutput())
+```
+
+Proxy pattern + real `get_customer`/`cust_1001`: same as [java.md](java.md).

@@ -1,15 +1,14 @@
 # Tutorial: Express
 
-Same pattern as TypeScript: shared `bastion.yaml` + PyPI sidecar + optional `@mcp-bastion/core`.
+Same pattern as TypeScript: shared `bastion.yaml` + PyPI sidecar + sample CRM data.
 
 ```bash
 pip install "mcp-bastion-python>=3.3.1,<4"
-cp examples/frameworks/typescript/bastion.yaml .
+cd examples/frameworks/typescript
 mcp-bastion-suite validate --config bastion.yaml
+mcp-bastion-suite scan data/tools.json
 export MCP_BASTION_SIDECAR=http://127.0.0.1:8000
+npx --yes tsx server.ts
 ```
 
-In your Express bootstrap (or MCP stdio entrypoint), resolve suite options then wrap the MCP `Server` before registering tools — see [typescript.md](typescript.md).
-
-Do **not** treat Bastion as an OpenAI base-URL swap; put it on the **MCP tool path**.  
-Example: [examples/frameworks/typescript](../../examples/frameworks/typescript/).
+Wire Express (or stdio MCP entry) with `wrapWithMcpBastion` — see [typescript.md](typescript.md). Do **not** use Bastion as an OpenAI base-URL swap; keep it on the MCP tool path.

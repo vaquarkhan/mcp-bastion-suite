@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" role="img" aria-labelledby="title desc">
+  <title id="title">Same Bastion features for every language</title>
+  <desc id="desc">Node, Java, Go, and .NET get Scan, Test, Enforce via bastion.yaml  not by rewriting security in each language.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#7c2d12"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="420" rx="20" fill="url(#bg)"/>
+
+  <text x="700" y="48" text-anchor="middle" fill="#fff7ed" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">
+    Correct: Bastion security is not Python-only
+  </text>
+  <text x="700" y="82" text-anchor="middle" fill="#fdba74" font-family="Segoe UI, Arial, sans-serif" font-size="15">
+    Write bastion.yaml once ’ mcp-bastion-suite / sidecar / proxy ’ same pillars as in-process Python
+  </text>
+
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="60" y="120" width="520" height="240" rx="16" fill="#450a0a" stroke="#f87171" stroke-width="2"/>
+    <text x="320" y="160" text-anchor="middle" fill="#fecaca" font-size="18" font-weight="700">Myth</text>
+    <text x="320" y="205" text-anchor="middle" fill="#fecaca" font-size="15">"I must rewrite Bastion in</text>
+    <text x="320" y="232" text-anchor="middle" fill="#fecaca" font-size="15">Java / Go / .NET to be secure"</text>
+    <text x="320" y="290" text-anchor="middle" fill="#fca5a5" font-size="14">False  that forks the brain</text>
+    <text x="320" y="320" text-anchor="middle" fill="#fca5a5" font-size="14">and breaks PyPI upgrades</text>
+
+    <rect x="820" y="120" width="520" height="240" rx="16" fill="#052e16" stroke="#34d399" stroke-width="2"/>
+    <text x="1080" y="160" text-anchor="middle" fill="#bbf7d0" font-size="18" font-weight="700">Reality</text>
+    <text x="1080" y="205" text-anchor="middle" fill="#d1fae5" font-size="15">Any language ’ bastion.yaml</text>
+    <text x="1080" y="232" text-anchor="middle" fill="#d1fae5" font-size="15">’ PyPI mcp-bastion-python</text>
+    <text x="1080" y="290" text-anchor="middle" fill="#86efac" font-size="14">Prompt · PII · rate · IAM</text>
+    <text x="1080" y="320" text-anchor="middle" fill="#86efac" font-size="14">scan · redteam · dashboard</text>
+  </g>
+
+  <text x="700" y="240" text-anchor="middle" fill="#fb923c" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700">’</text>
+</svg>

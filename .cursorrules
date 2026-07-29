@@ -1,0 +1,8 @@
+# mcp-bastion-suite — Cursor rules
+
+- Engine is **only** PyPI package `mcp-bastion-python` (repo: vaquarkhan/MCP-Bastion). Never vendor its source here.
+- This repo = multi-language connectors, `bastion.yaml`, adapters, tutorials, examples.
+- Prefer shared sample data in `examples/_shared/data/` (customers cust_1001…, tickets, orders).
+- When changing docs, keep README SVG references under `docs/images/*.svg`.
+- CI should `pip install "mcp-bastion-python>=3.3.1,<4"` then validate all example `bastion.yaml` files.
+- Do not confuse with mcp-test-suite / mcp-test-harness (testing product, not security).

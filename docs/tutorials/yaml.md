@@ -1,77 +1,39 @@
 # Tutorial: YAML / any language (`bastion.yaml`)
 
-Use this path when you want **one shared policy** for every stack.  
-Enforcement still runs inside **mcp-bastion-python** from PyPI.
+**Sample data:** [examples/_shared/data](../../examples/_shared/data/) · **Declarative pack:** [examples/declarative](../../examples/declarative/)
 
 ## 1. Install
 
 ```bash
 pip install "mcp-bastion-python>=3.3.1,<4"
-pip install -e .   # mcp-bastion-suite from this repo
+pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 mcp-bastion-suite --version
 ```
 
-## 2. Policy file
+## 2. Policy + real tool catalog
 
 ```bash
 cp bastion.yaml.example bastion.yaml
-# or use the declarative example:
-cp examples/declarative/bastion.yaml bastion.yaml
-```
-
-Minimal policy:
-
-```yaml
-prompt_guard:
-  enabled: true
-  threshold: 0.85
-  heuristic_fallback: true
-
-pii:
-  enabled: true
-
-rate_limit:
-  enabled: true
-  max_iterations: 15
-  timeout_seconds: 60
-
-mode: enforce
-```
-
-## 3. Validate
-
-```bash
 mcp-bastion-suite validate --config bastion.yaml
-```
-
-## 4. Scan / doctor / redteam
-
-```bash
+mcp-bastion-suite scan examples/_shared/data/tools.json --format json -o .bastion/scan/catalog.json
 mcp-bastion-suite doctor
-mcp-bastion-suite scan tools.json --format json -o .bastion/scan/catalog.json
-# mcp-bastion-suite redteam   # when you have a live server + policy
 ```
 
-## 5. Serve or proxy (engine CLI)
+`tools.json` defines `get_customer`, `list_tickets`, `create_ticket`, `get_order`, `run_sql` — matching the support-desk examples in every language pack.
+
+## 3. Serve / proxy
 
 ```bash
-# Policy-backed HTTP MCP surface
 mcp-bastion-suite serve --config bastion.yaml --http 8080
-
-# Or proxy an upstream MCP URL through Bastion
 mcp-bastion-suite serve --config bastion.yaml --proxy http://127.0.0.1:9000/mcp --http 8080
 ```
 
-## 6. Point every language at the same file
+## 4. Point every language at the same files
 
-| Stack | How |
-|-------|-----|
-| TypeScript | `createBastionSuite({ configPath: "bastion.yaml", sidecarUrl })` |
-| Java / Kotlin | `new BastionSuite(Path.of("bastion.yaml"))` |
-| Go | `bastionsuite.New("bastion.yaml")` |
-| .NET | `new BastionSuite("bastion.yaml")` |
-| Rust | shell out to `mcp-bastion-suite validate --config bastion.yaml` |
+| Stack | Config | Data |
+|-------|--------|------|
+| TypeScript | `bastion.yaml` | `examples/frameworks/typescript/data/` |
+| Java / Kotlin | same | `examples/frameworks/java/data/` |
+| Go / .NET / Rust | same | respective `data/` folders |
 
-Example pack: [examples/declarative](../../examples/declarative/).
-
-Next: your language tutorial in [README.md](README.md).
+Next: [tutorials index](README.md).

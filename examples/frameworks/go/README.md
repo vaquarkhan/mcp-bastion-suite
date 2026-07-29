@@ -1,13 +1,10 @@
-# Go example
+# Go example — support desk data
 
 ```bash
 pip install "mcp-bastion-python>=3.3.1,<4"
-pip install -e ../../..
 mcp-bastion-suite validate --config bastion.yaml
-
-cd ../../../adapters/go
-# From this example directory, run:
-# go run ./main.go   (module path may need a replace directive locally)
+mcp-bastion-suite scan data/tools.json
+go run .
 ```
 
-See [main.go](./main.go). Tutorial: [docs/tutorials/go.md](../../../docs/tutorials/go.md)
+Data: `data/support_desk.json` (`ord_55001`, `cust_1002`). Tutorial: [go.md](../../../docs/tutorials/go.md)

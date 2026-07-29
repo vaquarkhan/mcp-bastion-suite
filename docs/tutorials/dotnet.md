@@ -1,30 +1,20 @@
 # Tutorial: .NET
 
-The .NET adapter shells out to `mcp-bastion-suite`. Engine updates flow from PyPI.
-
-## Install
+**Example:** [examples/frameworks/dotnet](../../examples/frameworks/dotnet/) · Data: `data/support_desk.json`
 
 ```bash
 pip install "mcp-bastion-python>=3.3.1,<4"
-pip install -e .
-cd adapters/dotnet && dotnet build
+pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
+cd examples/frameworks/dotnet
+mcp-bastion-suite validate --config bastion.yaml
+mcp-bastion-suite scan data/tools.json
+dotnet run --project Demo
 ```
-
-## Validate from C#
 
 ```csharp
 var suite = new McpBastionSuite.BastionSuite("bastion.yaml");
-var code = await suite.ValidateAsync();
 Console.WriteLine(await suite.VersionAsync());
-Console.WriteLine(McpBastionSuite.BastionSuite.EngineUpgradeHint());
+await suite.ValidateAsync();
 ```
 
-## Protect a .NET MCP server
-
-```bash
-mcp-bastion-suite validate --config examples/frameworks/dotnet/bastion.yaml
-mcp-bastion-suite serve --config bastion.yaml --proxy http://127.0.0.1:9000/mcp --http 8080
-```
-
-Point MCP clients at the Bastion port.  
-Example: [examples/frameworks/dotnet](../../examples/frameworks/dotnet/).
+Runtime: proxy your .NET MCP on loopback through Bastion (`serve --proxy ...`). Use customer `cust_1002` / order `ord_55001` for smoke tests.

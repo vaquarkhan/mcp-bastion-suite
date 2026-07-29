@@ -1,12 +1,24 @@
-# Python / FastMCP example
+# Python / FastMCP — support desk with real sample data
 
-In-process Bastion via PyPI + shared `bastion.yaml`.
+Sample dataset: [`data/support_desk.json`](./data/support_desk.json) (customers, tickets, orders with demo PII).
+
+## Run
 
 ```bash
 pip install "mcp-bastion-python>=3.3.1,<4" mcp
 pip install -e ../../..
 mcp-bastion-suite validate --config bastion.yaml
+mcp-bastion-suite scan data/tools.json --format json -o .bastion/scan/tools.json
 python server.py
 ```
+
+## Try these tool calls
+
+| Tool | Args | Why |
+|------|------|-----|
+| `get_customer` | `{ "customer_id": "cust_1001" }` | Returns email/phone/ssn_demo — PII redaction demo |
+| `list_tickets` | `{ "customer_id": "cust_1001", "status": "open" }` | Real tickets `tkt_9001`, `tkt_9002` |
+| `create_ticket` | subject from `notes.injection_samples` | Prompt-guard / content-filter demo |
+| `run_sql` | `{ "query": "DROP TABLE customers" }` | Should be blocked by policy / IAM |
 
 Tutorial: [docs/tutorials/python.md](../../../docs/tutorials/python.md) · [fastmcp.md](../../../docs/tutorials/fastmcp.md)
