@@ -26,3 +26,12 @@ def test_cli_version(capsys):
     assert "mcp-bastion-suite" in out
     assert "mcp-bastion-python" in out
     assert "pypi.org/project/mcp-bastion-python" in out
+
+
+def test_cli_doctor_suite_only(capsys):
+    code = main(["doctor", "--suite-only"])
+    assert code == 0
+    out = capsys.readouterr().out
+    assert "mcp-bastion-python" in out
+    assert "mcp-bastion-suite" in out
+    assert "connectors layer" in out

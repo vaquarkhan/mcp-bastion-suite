@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: mcp-bastion-suite
+message: If you use this software, please cite it as below.
+type: software
+authors:
+  - family-names: Khan
+    given-names: Vaquar
+repository-code: https://github.com/vaquarkhan/mcp-bastion-suite
+url: https://github.com/vaquarkhan/mcp-bastion-suite
+abstract: >-
+  Multi-language connectors for MCP-Bastion. Shared bastion.yaml and native
+  adapters for TypeScript, Java, Go, and .NET; security engine from PyPI
+  mcp-bastion-python (never vendored here).
+keywords:
+  - mcp
+  - mcp-bastion
+  - security
+  - model-context-protocol
+  - multi-language
+license: MIT
+version: 0.1.0
+date-released: "2026-07-29"

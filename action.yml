@@ -35,6 +35,9 @@ runs:
         CMD="${{ inputs.command }}"
         if [[ "$CMD" == "validate" ]]; then
           mcp-bastion-suite validate --config "${{ inputs.config }}"
+        elif [[ "$CMD" == "doctor" ]]; then
+          mcp-bastion-suite doctor --suite-only
         else
-          mcp-bastion-suite $CMD
+          # shellcheck disable=SC2086
+          mcp-bastion-suite ${CMD}
         fi

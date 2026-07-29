@@ -93,6 +93,7 @@ mode: enforce
 ```bash
 cp bastion.yaml.example bastion.yaml
 mcp-bastion-suite validate --config bastion.yaml
+mkdir -p .bastion/scan
 mcp-bastion-suite scan examples/_shared/data/tools.json --format json -o .bastion/scan/catalog.json
 ```
 
@@ -135,6 +136,7 @@ Works with **Cursor**, **VS Code**, **GitHub Copilot**, **JetBrains**, **Zed**, 
 | [docs/MULTI_LANGUAGE.md](docs/MULTI_LANGUAGE.md) | Architecture and adoption paths |
 | [docs/PYPI_ENGINE.md](docs/PYPI_ENGINE.md) | How Bastion updates flow from PyPI |
 | [docs/IDE_INTEGRATION.md](docs/IDE_INTEGRATION.md) | Cursor / VS Code / Copilot tips |
+| [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [SUPPORT.md](SUPPORT.md) | Community / security |
 | [examples/](examples/) | Runnable packs + `support_desk.json` |
 
 ## Upgrade the engine

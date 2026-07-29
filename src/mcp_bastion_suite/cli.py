@@ -37,7 +37,15 @@ def _normalize_system_exit(exc: SystemExit) -> int:
 
 
 def _cmd_doctor(argv: list[str]) -> int:
-    """Suite-level doctor: confirm PyPI engine, then forward to mcp-bastion doctor."""
+    """Suite-level doctor: confirm PyPI engine; optionally forward to mcp-bastion doctor."""
+    suite_only = False
+    forward: list[str] = []
+    for a in argv:
+        if a in ("--suite-only", "--connectors-only"):
+            suite_only = True
+        else:
+            forward.append(a)
+
     try:
         require_engine()
         eng = get_engine_version()
@@ -47,12 +55,15 @@ def _cmd_doctor(argv: list[str]) -> int:
 
     print(f"OK: mcp-bastion-python {eng} (PyPI)")
     print(f"OK: mcp-bastion-suite {SUITE_VERSION}")
+    if suite_only:
+        print("OK: connectors layer (skipped engine doctor — use without --suite-only for full checks)")
+        return 0
 
-    # Forward remaining args to engine doctor when present.
+    # Forward remaining args to engine doctor (may load ML / bastion.yaml).
     bastion_main = engine_cli_main()
     old = sys.argv
     try:
-        sys.argv = [old[0], "doctor", *argv]
+        sys.argv = [old[0], "doctor", *forward]
         result = bastion_main()
         return int(result or 0)
     except SystemExit as exc:
