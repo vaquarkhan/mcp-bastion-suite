@@ -1,27 +1,51 @@
 {
   "name": "@vaquarkhan/mcp-bastion-suite",
   "version": "0.1.0",
-  "description": "TypeScript connector for MCP-Bastion — policy + sidecar pointing at PyPI mcp-bastion-python",
+  "description": "TypeScript/Node connector for MCP-Bastion — shared bastion.yaml + sidecar pointing at PyPI mcp-bastion-python",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./src/index.ts",
-      "default": "./src/index.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     }
   },
-  "files": ["src", "README.md"],
+  "files": ["dist", "src", "README.md"],
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-bastion",
+    "security",
+    "typescript",
+    "nestjs",
+    "express",
+    "fastify"
+  ],
+  "license": "MIT",
+  "author": "Vaquar Khan <vaquarkhan@gmail.com>",
+  "homepage": "https://github.com/vaquarkhan/mcp-bastion-suite#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vaquarkhan/mcp-bastion-suite.git",
+    "directory": "adapters/typescript"
+  },
+  "bugs": {
+    "url": "https://github.com/vaquarkhan/mcp-bastion-suite/issues"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
   },
   "engines": {
     "node": ">=18"
   },
-  "license": "MIT",
-  "peerDependencies": {},
   "devDependencies": {
-    "typescript": "^5.3.0",
-    "@types/node": "^20.0.0"
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
   }
 }

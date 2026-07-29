@@ -6,12 +6,16 @@
 
 > **Multi-language MCP-Bastion security.** One shared `bastion.yaml`. Native adapters for Node, Java, Go, and .NET. **Engine always from PyPI:** [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/).
 
-**Install / docs:**
+**Package downloads (v0.1.0):**
 [Python / PyPI engine](https://pypi.org/project/mcp-bastion-python/) ·
-[Engine repo (MCP-Bastion)](https://github.com/vaquarkhan/MCP-Bastion) ·
+[Java / Maven](docs/DOWNLOADS.md#1-java--kotlin--maven-github-packages) ·
+[Node / npm](docs/DOWNLOADS.md#2-node--typescript--npm-github-packages) ·
+[Go module](docs/DOWNLOADS.md#3-go--module-git-tag) ·
+[.NET / NuGet](docs/DOWNLOADS.md#4-net--nuget-github-packages) ·
 [Install guide](docs/DOWNLOADS.md) ·
 [Tutorials](docs/tutorials/README.md) ·
-[Examples](examples/README.md)
+[Examples](examples/README.md) ·
+[Publishing](docs/PUBLISHING.md)
 
 [![PyPI engine](https://img.shields.io/pypi/v/mcp-bastion-python?label=engine)](https://pypi.org/project/mcp-bastion-python/)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -38,7 +42,17 @@ mcp-bastion-suite --version
 mcp-bastion-suite doctor
 ```
 
-Full matrix (TypeScript, Java, Go, .NET, Docker): **[docs/DOWNLOADS.md](docs/DOWNLOADS.md)**
+| You use | Install |
+|---------|---------|
+| **Python engine** | `pip install mcp-bastion-python` ([PyPI](https://pypi.org/project/mcp-bastion-python/)) |
+| **Suite CLI** | `pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"` |
+| **Java / Kotlin** | Maven GitHub Packages `io.github.vaquarkhan:mcp-bastion-suite` |
+| **Node / TypeScript** | npm GitHub Packages `@vaquarkhan/mcp-bastion-suite` |
+| **Go** | `go get github.com/vaquarkhan/mcp-bastion-suite/adapters/go@v0.1.0` |
+| **.NET** | NuGet GitHub Packages `McpBastionSuite` |
+| **Any / CI** | Docker or [GitHub Action](action.yml) |
+
+Full matrix: **[docs/DOWNLOADS.md](docs/DOWNLOADS.md)** · Maintainers: **[docs/PUBLISHING.md](docs/PUBLISHING.md)**
 
 ### Docker / CI
 
@@ -88,15 +102,15 @@ mcp-bastion-suite scan examples/_shared/data/tools.json --format json -o .bastio
 
 ## Language support
 
-| Language | Adapter | Tutorial | Example (real data) |
-|----------|---------|----------|---------------------|
-| **Any (YAML)** | `mcp-bastion-suite` | [yaml](docs/tutorials/yaml.md) | [declarative/](examples/declarative/) |
-| **Python** | PyPI engine | [python](docs/tutorials/python.md) · [FastMCP](docs/tutorials/fastmcp.md) · [FastAPI](docs/tutorials/fastapi.md) | [frameworks/python](examples/frameworks/python/) |
-| **TypeScript** | `adapters/typescript` | [typescript](docs/tutorials/typescript.md) · [Nest](docs/tutorials/nestjs.md) · [Express](docs/tutorials/express.md) | [frameworks/typescript](examples/frameworks/typescript/) |
-| **Java** | `adapters/java` | [java](docs/tutorials/java.md) · [Spring Boot](docs/tutorials/spring-boot.md) · [Spring AI](docs/tutorials/spring-ai.md) · [Quarkus](docs/tutorials/quarkus.md) | [frameworks/java](examples/frameworks/java/) · [spring-boot](examples/frameworks/spring-boot/) |
-| **Kotlin** | `adapters/java` | [kotlin](docs/tutorials/kotlin.md) | [frameworks/kotlin](examples/frameworks/kotlin/) |
+| Language | Package | Tutorials | Example (real data) |
+|----------|---------|-----------|---------------------|
+| **Any (YAML)** | `mcp-bastion-suite` CLI | [yaml](docs/tutorials/yaml.md) | [declarative/](examples/declarative/) |
+| **Python** | `mcp-bastion-python` | [python](docs/tutorials/python.md) · [FastMCP](docs/tutorials/fastmcp.md) · [FastAPI](docs/tutorials/fastapi.md) | [frameworks/python](examples/frameworks/python/) |
+| **TypeScript** | `@vaquarkhan/mcp-bastion-suite` | [typescript](docs/tutorials/typescript.md) · [Nest](docs/tutorials/nestjs.md) · [Express](docs/tutorials/express.md) · [Fastify](docs/tutorials/fastify.md) | [frameworks/typescript](examples/frameworks/typescript/) |
+| **Java** | `mcp-bastion-suite` (Maven) | [java](docs/tutorials/java.md) · [Spring Boot](docs/tutorials/spring-boot.md) · [Spring AI](docs/tutorials/spring-ai.md) · [Quarkus](docs/tutorials/quarkus.md) · [Micronaut](docs/tutorials/micronaut.md) | [frameworks/java](examples/frameworks/java/) · [spring-boot](examples/frameworks/spring-boot/) |
+| **Kotlin** | same Maven artifact | [kotlin](docs/tutorials/kotlin.md) · [Kotlin Spring](docs/tutorials/kotlin-spring.md) · [Ktor](docs/tutorials/ktor.md) | [frameworks/kotlin](examples/frameworks/kotlin/) |
 | **Go** | `adapters/go` | [go](docs/tutorials/go.md) | [frameworks/go](examples/frameworks/go/) |
-| **.NET** | `adapters/dotnet` | [dotnet](docs/tutorials/dotnet.md) | [frameworks/dotnet](examples/frameworks/dotnet/) |
+| **.NET** | `McpBastionSuite` | [dotnet](docs/tutorials/dotnet.md) | [frameworks/dotnet](examples/frameworks/dotnet/) |
 | **Rust** | YAML + CLI | [rust](docs/tutorials/rust.md) | [frameworks/rust](examples/frameworks/rust/) |
 | **Third-party MCP** | Proxy | [proxy](docs/tutorials/proxy.md) | — |
 
@@ -114,7 +128,8 @@ Works with **Cursor**, **VS Code**, **GitHub Copilot**, **JetBrains**, **Zed**, 
 
 | Doc | Purpose |
 |-----|---------|
-| [docs/DOWNLOADS.md](docs/DOWNLOADS.md) | Install commands for every language |
+| [docs/DOWNLOADS.md](docs/DOWNLOADS.md) | Install commands for every language / registry |
+| [docs/PUBLISHING.md](docs/PUBLISHING.md) | Publish adapters to GitHub Packages + Releases |
 | [docs/QUICK_START.md](docs/QUICK_START.md) | First green run |
 | [docs/tutorials/](docs/tutorials/) | Per-language walkthroughs with sample data |
 | [docs/MULTI_LANGUAGE.md](docs/MULTI_LANGUAGE.md) | Architecture and adoption paths |

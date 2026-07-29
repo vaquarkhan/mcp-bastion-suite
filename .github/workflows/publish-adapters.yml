@@ -1,0 +1,209 @@
+name: Publish language adapters
+
+# Publishes adapters to GitHub Packages + Release (GITHUB_TOKEN).
+# Engine stays on PyPI: mcp-bastion-python (MCP-Bastion repo).
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Package / release version"
+        required: true
+        default: "0.1.0"
+      dry_run:
+        description: "Build only (no publish / no release)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Package
+        working-directory: adapters/java
+        run: |
+          sed -i "s|<version>0.1.0</version>|<version>${{ inputs.version }}</version>|" pom.xml
+          mvn -B -DskipTests clean package
+      - name: Deploy to GitHub Packages
+        if: ${{ inputs.dry_run == false }}
+        working-directory: adapters/java
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p ~/.m2
+          cat > ~/.m2/settings.xml <<EOF
+          <settings>
+            <servers>
+              <server>
+                <id>github</id>
+                <username>${{ github.actor }}</username>
+                <password>\${env.GITHUB_TOKEN}</password>
+              </server>
+            </servers>
+          </settings>
+          EOF
+          set +e
+          mvn -B -DskipTests deploy \
+            -DaltDeploymentRepository=github::default::https://maven.pkg.github.com/${{ github.repository }}
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then
+            echo "::warning::Maven deploy exited $status (version may already exist); continuing"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: java-maven
+          path: |
+            adapters/java/target/mcp-bastion-suite-*.jar
+            !adapters/java/target/*-sources.jar
+            !adapters/java/target/*-javadoc.jar
+            adapters/java/pom.xml
+          if-no-files-found: error
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: https://npm.pkg.github.com
+          scope: "@vaquarkhan"
+      - name: Build
+        working-directory: adapters/typescript
+        run: |
+          npm install
+          npm version ${{ inputs.version }} --no-git-tag-version --allow-same-version
+          npm run build
+          npm pack
+      - name: Publish to GitHub Packages
+        if: ${{ inputs.dry_run == false }}
+        working-directory: adapters/typescript
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          out="$(npm publish 2>&1)"
+          status=$?
+          set -e
+          echo "$out"
+          if [ "$status" -eq 0 ]; then exit 0; fi
+          if echo "$out" | grep -q "Cannot publish over existing version\|E409"; then
+            echo "::warning::npm package version already published; continuing"
+            exit 0
+          fi
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: typescript-npm
+          path: adapters/typescript/*.tgz
+          if-no-files-found: error
+
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Pack
+        working-directory: adapters/dotnet
+        run: |
+          mkdir -p ../../dist/nuget
+          dotnet pack McpBastionSuite/McpBastionSuite.csproj -c Release \
+            -p:PackageVersion=${{ inputs.version }} -o ../../dist/nuget
+          ls -la ../../dist/nuget
+      - name: Push to GitHub Packages
+        if: ${{ inputs.dry_run == false }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          dotnet nuget push dist/nuget/*.nupkg \
+            --api-key "$GITHUB_TOKEN" \
+            --source "https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json" \
+            --skip-duplicate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dotnet-nuget
+          path: dist/nuget/*
+          if-no-files-found: error
+
+  packages-visibility:
+    if: ${{ inputs.dry_run == false }}
+    needs: [java, typescript, dotnet]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Make GitHub Packages public
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          for spec in \
+            "maven/io.github.vaquarkhan.mcp-bastion-suite" \
+            "npm/mcp-bastion-suite" \
+            "nuget/McpBastionSuite"
+          do
+            type="${spec%%/*}"
+            name="${spec#*/}"
+            echo "Setting visibility public for $type/$name"
+            gh api --method PUT \
+              "/user/packages/${type}/${name}/visibility" \
+              -f visibility=public \
+              || echo "::warning::Could not set visibility for $type/$name (UI may be required)"
+          done
+
+  release:
+    needs: [java, typescript, dotnet]
+    if: ${{ inputs.dry_run == false }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist-adapters
+      - name: Create / update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="v${{ inputs.version }}"
+          mapfile -t FILES < <(find dist-adapters -type f \( -name '*.jar' -o -name '*.tgz' -o -name '*.nupkg' -o -name 'pom.xml' \) | sort)
+          NOTES="$(mktemp)"
+          cat > "$NOTES" <<EOF
+          ## mcp-bastion-suite adapters ${{ inputs.version }}
+
+          Security **engine** is still **[mcp-bastion-python](https://pypi.org/project/mcp-bastion-python/)** on PyPI (from [MCP-Bastion](https://github.com/vaquarkhan/MCP-Bastion)).
+
+          ### Install
+          See [docs/DOWNLOADS.md](https://github.com/vaquarkhan/mcp-bastion-suite/blob/main/docs/DOWNLOADS.md).
+
+          | Registry | Package |
+          |----------|---------|
+          | Maven (GitHub Packages) | \`io.github.vaquarkhan:mcp-bastion-suite:${{ inputs.version }}\` |
+          | npm (GitHub Packages) | \`@vaquarkhan/mcp-bastion-suite@${{ inputs.version }}\` |
+          | NuGet (GitHub Packages) | \`McpBastionSuite\` ${{ inputs.version }} |
+          | Go | \`go get github.com/vaquarkhan/mcp-bastion-suite/adapters/go@v${{ inputs.version }}\` |
+
+          ### Go tag
+          \`\`\`bash
+          git tag adapters/go/v${{ inputs.version }}
+          git push origin adapters/go/v${{ inputs.version }}
+          \`\`\`
+          EOF
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "${FILES[@]}" --clobber
+          else
+            gh release create "$TAG" "${FILES[@]}" \
+              --title "Adapters ${{ inputs.version }}" \
+              --notes-file "$NOTES"
+          fi

@@ -1,43 +1,68 @@
-# Tutorials
+# Language & framework tutorials
 
-Step-by-step guides for protecting MCP servers with **mcp-bastion-suite**.  
-Engine: [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/) from PyPI — [PYPI_ENGINE.md](../PYPI_ENGINE.md).
+Same coverage goal as [mcp-test-suite tutorials](https://github.com/vaquarkhan/mcp-test-suite/blob/init/docs/tutorials/README.md).
+
+**Engine:** [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/) (PyPI)  
+**Install matrix:** [DOWNLOADS.md](../DOWNLOADS.md) · **Publish:** [PUBLISHING.md](../PUBLISHING.md)
 
 ![Features](../images/features-any-language.jpg)
 
-## Start here
+## Prereq (all tutorials)
 
-1. [QUICK_START.md](../QUICK_START.md)  
-2. [yaml.md](yaml.md) — shared `bastion.yaml` + real `tools.json`  
-3. Your language below  
+```bash
+pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
+mcp-bastion-suite --version
+```
 
-## By language
+## Any language
 
-| Language / stack | Tutorial | Example pack (real data) |
-|------------------|----------|--------------------------|
-| YAML / any | [yaml.md](yaml.md) | [examples/declarative](../../examples/declarative/) |
-| Python | [python.md](python.md) | [frameworks/python](../../examples/frameworks/python/) |
-| FastMCP | [fastmcp.md](fastmcp.md) | [frameworks/python](../../examples/frameworks/python/) |
-| FastAPI | [fastapi.md](fastapi.md) | [frameworks/python](../../examples/frameworks/python/) |
-| TypeScript | [typescript.md](typescript.md) | [frameworks/typescript](../../examples/frameworks/typescript/) |
-| NestJS | [nestjs.md](nestjs.md) | [frameworks/nestjs](../../examples/frameworks/nestjs/) |
-| Express | [express.md](express.md) | [frameworks/typescript](../../examples/frameworks/typescript/) |
-| Java | [java.md](java.md) | [frameworks/java](../../examples/frameworks/java/) |
-| Spring Boot | [spring-boot.md](spring-boot.md) | [frameworks/spring-boot](../../examples/frameworks/spring-boot/) |
-| Spring AI | [spring-ai.md](spring-ai.md) | [frameworks/spring-boot](../../examples/frameworks/spring-boot/) |
-| Quarkus | [quarkus.md](quarkus.md) | [frameworks/java](../../examples/frameworks/java/) |
-| Kotlin | [kotlin.md](kotlin.md) | [frameworks/kotlin](../../examples/frameworks/kotlin/) |
-| Go | [go.md](go.md) | [frameworks/go](../../examples/frameworks/go/) |
-| .NET | [dotnet.md](dotnet.md) | [frameworks/dotnet](../../examples/frameworks/dotnet/) |
-| Rust | [rust.md](rust.md) | [frameworks/rust](../../examples/frameworks/rust/) |
-| Third-party / proxy | [proxy.md](proxy.md) | — |
+| Tutorial | Audience |
+|----------|----------|
+| [yaml.md](yaml.md) | Declarative `bastion.yaml` only (CLI / CI) |
+| [proxy.md](proxy.md) | Third-party MCP behind Bastion proxy |
 
-## Shared demo IDs
+## Python
 
-| ID | Meaning |
-|----|---------|
-| `cust_1001` | Amina Hassan (enterprise, has PII fields) |
-| `tkt_9001` | Open high-priority ticket |
-| `ord_55002` | $8900 enterprise order |
+| Tutorial | Stack |
+|----------|-------|
+| [python.md](python.md) | Overview — YAML + engine API |
+| [fastmcp.md](fastmcp.md) | FastMCP stdio servers |
+| [fastapi.md](fastapi.md) | FastAPI + MCP |
 
-Dataset: [examples/_shared/data/support_desk.json](../../examples/_shared/data/support_desk.json)
+## TypeScript / Node
+
+| Tutorial | Stack |
+|----------|-------|
+| [typescript.md](typescript.md) | Overview — suite adapter + sidecar |
+| [nestjs.md](nestjs.md) | NestJS |
+| [express.md](express.md) | Express |
+| [fastify.md](fastify.md) | Fastify |
+
+## Java
+
+| Tutorial | Stack |
+|----------|-------|
+| [java.md](java.md) | Overview — Maven adapter |
+| [spring-boot.md](spring-boot.md) | Spring Boot MCP |
+| [spring-ai.md](spring-ai.md) | Spring AI MCP |
+| [quarkus.md](quarkus.md) | Quarkus |
+| [micronaut.md](micronaut.md) | Micronaut |
+
+## Kotlin
+
+| Tutorial | Stack |
+|----------|-------|
+| [kotlin.md](kotlin.md) | Overview — Java adapter from Kotlin |
+| [kotlin-spring.md](kotlin-spring.md) | Spring Boot (Kotlin) |
+| [ktor.md](ktor.md) | Ktor |
+
+## Other languages
+
+| Tutorial | Stack |
+|----------|-------|
+| [go.md](go.md) | Go module adapter |
+| [dotnet.md](dotnet.md) | .NET / NuGet adapter |
+| [rust.md](rust.md) | Rust via CLI |
+
+Examples: [../../examples/](../../examples/) · Shared data: `cust_1001`, `tkt_9001`, `ord_55001`

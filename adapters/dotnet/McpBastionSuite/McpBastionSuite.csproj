@@ -5,7 +5,15 @@
     <Nullable>enable</Nullable>
     <RootNamespace>McpBastionSuite</RootNamespace>
     <AssemblyName>McpBastionSuite</AssemblyName>
+    <PackageId>McpBastionSuite</PackageId>
     <Version>0.1.0</Version>
-    <Description>.NET connector for MCP-Bastion — delegates to PyPI mcp-bastion-python</Description>
+    <Authors>Vaquar Khan</Authors>
+    <Description>.NET connector for MCP-Bastion — delegates to PyPI mcp-bastion-python via mcp-bastion-suite CLI</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/vaquarkhan/mcp-bastion-suite</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/vaquarkhan/mcp-bastion-suite</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>mcp;mcp-bastion;security;dotnet</PackageTags>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
   </PropertyGroup>
 </Project>

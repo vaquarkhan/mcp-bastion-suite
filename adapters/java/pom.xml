@@ -3,13 +3,97 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
+
   <groupId>io.github.vaquarkhan</groupId>
   <artifactId>mcp-bastion-suite</artifactId>
   <version>0.1.0</version>
+  <packaging>jar</packaging>
+
   <name>mcp-bastion-suite</name>
-  <description>Java connector for MCP-Bastion — delegates to PyPI mcp-bastion-python</description>
+  <description>Java/Kotlin connector for MCP-Bastion — delegates to PyPI mcp-bastion-python via mcp-bastion-suite CLI</description>
+  <url>https://github.com/vaquarkhan/mcp-bastion-suite</url>
+  <inceptionYear>2026</inceptionYear>
+
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <id>vaquarkhan</id>
+      <name>Vaquar Khan</name>
+      <email>vaquarkhan@gmail.com</email>
+      <url>https://github.com/vaquarkhan</url>
+    </developer>
+  </developers>
+
+  <scm>
+    <connection>scm:git:https://github.com/vaquarkhan/mcp-bastion-suite.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/vaquarkhan/mcp-bastion-suite.git</developerConnection>
+    <url>https://github.com/vaquarkhan/mcp-bastion-suite/tree/main/adapters/java</url>
+    <tag>HEAD</tag>
+  </scm>
+
+  <issueManagement>
+    <system>GitHub</system>
+    <url>https://github.com/vaquarkhan/mcp-bastion-suite/issues</url>
+  </issueManagement>
+
+  <distributionManagement>
+    <repository>
+      <id>github</id>
+      <name>GitHub Packages</name>
+      <url>https://maven.pkg.github.com/vaquarkhan/mcp-bastion-suite</url>
+    </repository>
+  </distributionManagement>
+
   <properties>
-    <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>17</maven.compiler.release>
   </properties>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.3.1</version>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <goals><goal>jar-no-fork</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.11.1</version>
+        <configuration>
+          <doclint>none</doclint>
+          <failOnError>false</failOnError>
+        </configuration>
+        <executions>
+          <execution>
+            <id>attach-javadocs</id>
+            <goals><goal>jar</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-deploy-plugin</artifactId>
+        <version>3.1.3</version>
+      </plugin>
+    </plugins>
+  </build>
 </project>
