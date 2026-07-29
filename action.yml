@@ -1,0 +1,40 @@
+name: 'MCP Bastion Suite'
+description: 'Validate / scan / redteam with MCP-Bastion engine from PyPI'
+author: 'Vaquar Khan'
+inputs:
+  command:
+    description: 'Engine subcommand (validate, scan, doctor, redteam, …)'
+    required: true
+    default: 'doctor'
+  config:
+    description: 'Path to bastion.yaml'
+    required: false
+    default: 'bastion.yaml'
+  engine-spec:
+    description: 'PyPI install spec for the Bastion engine'
+    required: false
+    default: 'mcp-bastion-python>=3.3.1,<4'
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Install Bastion engine from PyPI
+      shell: bash
+      run: |
+        pip install --upgrade pip
+        pip install "${{ inputs.engine-spec }}"
+        pip install "${{ github.action_path }}"
+        mcp-bastion-suite --version
+    - name: Run suite command
+      shell: bash
+      run: |
+        set -euo pipefail
+        CMD="${{ inputs.command }}"
+        if [[ "$CMD" == "validate" ]]; then
+          mcp-bastion-suite validate --config "${{ inputs.config }}"
+        else
+          mcp-bastion-suite $CMD
+        fi

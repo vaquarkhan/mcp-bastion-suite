@@ -1,0 +1,51 @@
+# MCP-Bastion policy shared across all language adapters.
+# Engine that enforces this file: mcp-bastion-python on PyPI
+#   https://pypi.org/project/mcp-bastion-python/
+# Canonical schema / docs: https://github.com/vaquarkhan/MCP-Bastion
+
+prompt_guard:
+  enabled: true
+  threshold: 0.85
+  heuristic_fallback: true
+  fail_open: false
+  use_ungated_default: true
+
+pii:
+  enabled: true
+
+rate_limit:
+  enabled: true
+  max_iterations: 15
+  timeout_seconds: 60
+  token_budget: 50000
+
+response_scan:
+  enabled: true
+
+circuit_breaker:
+  enabled: true
+
+content_filter:
+  enabled: true
+  block_code_execution: true
+  block_file_paths: true
+
+replay_guard:
+  enabled: true
+  require_nonce: false
+
+audit:
+  enabled: true
+  jsonl_path: .bastion/audit.jsonl
+
+hot_reload:
+  enabled: true
+  poll_seconds: 2.0
+
+transport_hardening:
+  enabled: true
+  allowed_hosts: ["127.0.0.1", "localhost", "[::1]"]
+  block_browser_origin: true
+  require_loopback: true
+
+mode: enforce

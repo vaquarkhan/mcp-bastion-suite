@@ -1,0 +1,11 @@
+mcp-bastion-suite
+=================
+
+This repository contains multi-language connectors and packaging only.
+
+The MCP-Bastion security engine is distributed separately as the PyPI package
+`mcp-bastion-python` from https://github.com/vaquarkhan/MCP-Bastion and is
+subject to that project's license terms (see the MCP-Bastion repository).
+
+Installing or running this suite pulls the engine from PyPI; it is not vendored
+in this source tree.

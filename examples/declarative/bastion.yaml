@@ -1,0 +1,38 @@
+# Shared starter policy for framework examples.
+# Enforced by mcp-bastion-python from PyPI — do not vendor Bastion source.
+
+prompt_guard:
+  enabled: true
+  threshold: 0.85
+  heuristic_fallback: true
+  fail_open: false
+  use_ungated_default: true
+
+pii:
+  enabled: true
+
+rate_limit:
+  enabled: true
+  max_iterations: 15
+  timeout_seconds: 60
+  token_budget: 50000
+
+response_scan:
+  enabled: true
+
+circuit_breaker:
+  enabled: true
+
+content_filter:
+  enabled: true
+  block_code_execution: true
+  block_file_paths: true
+
+replay_guard:
+  enabled: true
+
+audit:
+  enabled: true
+  jsonl_path: .bastion/audit.jsonl
+
+mode: enforce

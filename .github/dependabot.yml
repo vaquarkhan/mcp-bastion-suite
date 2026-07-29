@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # Bastion engine bumps on PyPI open PRs automatically.
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: mcp-bastion-python
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

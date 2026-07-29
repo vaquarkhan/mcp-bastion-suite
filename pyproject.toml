@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-bastion-suite"
+version = "0.1.0"
+description = "Multi-language MCP-Bastion connectors — adapters and shared bastion.yaml over the PyPI mcp-bastion-python engine (engine is never vendored here)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Vaquar Khan", email = "vaquarkhan@gmail.com" }]
+keywords = [
+  "mcp",
+  "mcp-bastion",
+  "security",
+  "middleware",
+  "model-context-protocol",
+  "multi-language",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+]
+dependencies = [
+  # Engine always from PyPI — MCP-Bastion releases flow here automatically.
+  # Bump the lower bound when adopting new Bastion majors; keep <4 until ready.
+  "mcp-bastion-python>=3.3.1,<4",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+# Mirror common Bastion extras so suite installs can pull matching engine features.
+policy = ["mcp-bastion-python[policy]>=3.3.1,<4"]
+dashboard = ["mcp-bastion-python[dashboard]>=3.3.1,<4"]
+redis = ["mcp-bastion-python[redis]>=3.3.1,<4"]
+dev = [
+  "pytest>=7.0.0",
+  "pytest-asyncio>=0.21.0",
+]
+
+[project.scripts]
+mcp-bastion-suite = "mcp_bastion_suite.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/vaquarkhan/mcp-bastion-suite"
+Repository = "https://github.com/vaquarkhan/mcp-bastion-suite"
+Documentation = "https://github.com/vaquarkhan/mcp-bastion-suite#readme"
+Engine = "https://github.com/vaquarkhan/MCP-Bastion"
+PyPIEngine = "https://pypi.org/project/mcp-bastion-python/"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_bastion_suite"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/mcp_bastion_suite",
+  "README.md",
+  "CHANGELOG.md",
+  "LICENSE",
+  "NOTICE",
+  "docs",
+  "adapters",
+  "examples",
+  "action.yml",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+pythonpath = ["src"]
+testpaths = ["tests"]
