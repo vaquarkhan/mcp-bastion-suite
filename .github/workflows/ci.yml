@@ -74,4 +74,4 @@ jobs:
         with:
           dotnet-version: "8.0.x"
       - working-directory: adapters/dotnet
-        run: dotnet build -c Release
+        run: dotnet build McpBastionSuite/McpBastionSuite.csproj -c Release
