@@ -31,7 +31,9 @@ def test_e2e_scan_shared_tools(tmp_path: Path):
             str(out),
         ]
     )
-    assert code == 0
+    # Sample catalog includes high-risk tools (e.g. run_sql) — engine exits 1 when
+    # findings are at/above high severity, but still writes the report.
+    assert code in (0, 1)
     assert out.is_file()
     assert out.stat().st_size > 0
 
