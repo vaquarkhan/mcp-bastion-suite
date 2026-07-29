@@ -6,7 +6,17 @@
 
 > **Multi-language MCP-Bastion security.** One shared `bastion.yaml`. Native adapters for Node, Java, Go, and .NET. **Engine always from PyPI:** [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/).
 
-**Installs:** Engine on [PyPI](https://pypi.org/project/mcp-bastion-python/) · suite CLI via [git](docs/DOWNLOADS.md) · adapters after [publish](docs/PUBLISHING.md) ([DOWNLOADS](docs/DOWNLOADS.md) · [tutorials](docs/tutorials/README.md) · [examples](examples/README.md))
+**Installs (v0.1.0):**
+[Python / PyPI engine](https://pypi.org/project/mcp-bastion-python/) ·
+[Java / Maven](docs/DOWNLOADS.md#1-java--kotlin--maven-github-packages) ·
+[Node / npm](docs/DOWNLOADS.md#2-node--typescript--npm-github-packages) ·
+[Go module](docs/DOWNLOADS.md#3-go--module-git-tag) ·
+[.NET / NuGet](docs/DOWNLOADS.md#4-net--nuget-github-packages) ·
+[Release](https://github.com/vaquarkhan/mcp-bastion-suite/releases/tag/v0.1.0) ·
+[Install guide](docs/DOWNLOADS.md) ·
+[Tutorials](docs/tutorials/README.md) ·
+[Examples](examples/README.md) ·
+[Publishing](docs/PUBLISHING.md)
 
 [![PyPI engine](https://img.shields.io/pypi/v/mcp-bastion-python?label=engine)](https://pypi.org/project/mcp-bastion-python/)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -35,13 +45,13 @@ mcp-bastion-suite doctor
 
 | You use | Install |
 |---------|---------|
-| **Python engine** | `pip install mcp-bastion-python` ([PyPI](https://pypi.org/project/mcp-bastion-python/)) — available now |
-| **Suite CLI** | `pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"` — available now |
-| **Java / Kotlin** | Build `adapters/java` or Maven GitHub Packages after publish |
-| **Node / TypeScript** | `file:adapters/typescript` or npm GitHub Packages after publish |
-| **Go** | `replace` → `adapters/go`, or `go get …@v0.1.0` after Go tag |
-| **.NET** | Project reference or NuGet GitHub Packages after publish |
-| **Any / CI** | `docker build` locally; GHCR after Docker publish; [GitHub Action](action.yml) |
+| **Python engine** | `pip install mcp-bastion-python` ([PyPI](https://pypi.org/project/mcp-bastion-python/)) |
+| **Suite CLI** | `pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"` |
+| **Java / Kotlin** | Maven GitHub Packages `io.github.vaquarkhan:mcp-bastion-suite:0.1.0` |
+| **Node / TypeScript** | npm GitHub Packages `@vaquarkhan/mcp-bastion-suite@0.1.0` |
+| **Go** | `go get github.com/vaquarkhan/mcp-bastion-suite/adapters/go@v0.1.0` |
+| **.NET** | NuGet GitHub Packages `McpBastionSuite` 0.1.0 |
+| **Any / CI** | `ghcr.io/vaquarkhan/mcp-bastion-suite:0.1.0` or [GitHub Action](action.yml) |
 
 Full matrix: **[docs/DOWNLOADS.md](docs/DOWNLOADS.md)** · Maintainers: **[docs/PUBLISHING.md](docs/PUBLISHING.md)**
 
