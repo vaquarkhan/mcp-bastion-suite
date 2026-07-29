@@ -7,17 +7,17 @@ Each pack includes:
 - `data/tools.json` — MCP tool catalog for `mcp-bastion-suite scan`
 - README + minimal wiring code
 
-| Pack | Stack |
-|------|-------|
-| [python/](python/) | FastMCP |
-| [typescript/](typescript/) | Node / Express-style |
-| [nestjs/](nestjs/) | NestJS |
-| [java/](java/) | Java / Quarkus |
-| [spring-boot/](spring-boot/) | Spring Boot / Spring AI |
-| [kotlin/](kotlin/) | Kotlin |
-| [go/](go/) | Go |
-| [dotnet/](dotnet/) | .NET |
-| [rust/](rust/) | Rust via CLI |
+| Pack | Stack | Notes |
+|------|-------|-------|
+| [python/](python/) | FastMCP | Runnable sample |
+| [typescript/](typescript/) | Node | Runnable (`npm install` + `tsx`) |
+| [nestjs/](nestjs/) | NestJS | **Stub** — sketch + data |
+| [java/](java/) | Java | Demo source (build via Maven adapter / your app) |
+| [spring-boot/](spring-boot/) | Spring Boot / Spring AI | **Stub** — policy + data |
+| [kotlin/](kotlin/) | Kotlin | Demo source (not a full Gradle/Maven module) |
+| [go/](go/) | Go | Runnable with local `replace` |
+| [dotnet/](dotnet/) | .NET | Sample with project reference |
+| [rust/](rust/) | Rust via CLI | CLI / YAML only |
 
 ```bash
 pip install "mcp-bastion-python>=3.3.1,<4"

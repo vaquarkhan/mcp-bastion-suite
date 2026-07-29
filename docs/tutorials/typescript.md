@@ -2,7 +2,7 @@
 
 **Engine:** [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/) on PyPI · **Install:** [DOWNLOADS.md](../DOWNLOADS.md)
 
-Protect a Node MCP server with shared `bastion.yaml`. Rate limits can run in-process via `@mcp-bastion/core`; prompt/PII use the **PyPI sidecar**.
+Protect a Node MCP server with shared `bastion.yaml`. Suite adapter wires config/sidecar; optional in-process wrap uses `@mcp-bastion/core` from the [MCP-Bastion](https://github.com/vaquarkhan/MCP-Bastion) engine repo (prompt/PII still need the **PyPI sidecar**).
 
 Example pack with real CRM data: [examples/frameworks/typescript](../../examples/frameworks/typescript/)  
 Sample IDs: `cust_1001`, `tkt_9001`, `ord_55001` in `data/support_desk.json`.
@@ -27,22 +27,31 @@ mcp-bastion-suite --version
 ```bash
 cd examples/frameworks/typescript
 mcp-bastion-suite validate --config bastion.yaml
+mkdir -p .bastion/scan
 mcp-bastion-suite scan data/tools.json --format json -o .bastion/scan/tools.json
 ```
 
 ## 3. Suite adapter + sample lookup
 
 ```bash
+npm install   # links @vaquarkhan/mcp-bastion-suite via file:../../../adapters/typescript
 export MCP_BASTION_SIDECAR=http://127.0.0.1:8000   # start PyPI sidecar first
 npx --yes tsx server.ts
 ```
 
 You should see customer **Amina Hassan** (`cust_1001`) and her open tickets.
 
-## 4. Wrap the MCP SDK server
+After GitHub Packages publish: `npm install @vaquarkhan/mcp-bastion-suite` (see [DOWNLOADS.md](../DOWNLOADS.md)).
+
+## 4. Wrap the MCP SDK server (optional)
+
+`@mcp-bastion/core` is the engine’s TypeScript wrap package (separate from this suite). It may not be on public npm yet — prefer installing from the [MCP-Bastion `packages/core`](https://github.com/vaquarkhan/MCP-Bastion/tree/main/packages/core) checkout if `npm install @mcp-bastion/core` 404s.
 
 ```bash
-npm install @modelcontextprotocol/sdk @mcp-bastion/core
+npm install @modelcontextprotocol/sdk
+# When published: npm install @mcp-bastion/core
+# Or from a local MCP-Bastion clone:
+# npm install /path/to/MCP-Bastion/packages/core
 ```
 
 ```typescript

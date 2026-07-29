@@ -75,3 +75,16 @@ jobs:
           dotnet-version: "8.0.x"
       - working-directory: adapters/dotnet
         run: dotnet build McpBastionSuite/McpBastionSuite.csproj -c Release
+
+  docker-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t mcp-bastion-suite:ci .
+      - name: Version smoke
+        run: docker run --rm mcp-bastion-suite:ci --version
+      - name: Validate shared policy
+        run: |
+          docker run --rm -v "$PWD":/work -w /work mcp-bastion-suite:ci \
+            validate --config examples/_shared/bastion.yaml

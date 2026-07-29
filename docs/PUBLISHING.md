@@ -13,16 +13,27 @@ Parity with [mcp-test-suite publishing](https://github.com/vaquarkhan/mcp-test-s
 | .NET | GitHub Packages (NuGet) | `McpBastionSuite` |
 | Go | Go modules via git tag | `adapters/go/vX.Y.Z` |
 | Binaries | GitHub Release | JAR / `.tgz` / `.nupkg` |
+| Docker | GHCR | `ghcr.io/vaquarkhan/mcp-bastion-suite` |
 
 **Never vendor** Bastion engine source into this repo. Engine upgrades = `pip install -U mcp-bastion-python`.
 
 ## Default workflow
 
 ```text
+Actions → Publish language adapters → version 0.1.0 → dry_run: true  (smoke)
 Actions → Publish language adapters → version 0.1.0 → dry_run: false
 ```
 
 That publishes to **GitHub Packages** and creates/updates **Release `v0.1.0`** with assets.
+
+### Docker / GHCR
+
+```text
+Actions → Docker publish → tag 0.1.0
+# or push git tag v0.1.0 (triggers docker-publish.yml)
+```
+
+Image: `ghcr.io/vaquarkhan/mcp-bastion-suite:0.1.0`
 
 ### Go tag (manual after release)
 
@@ -36,5 +47,11 @@ git push origin adapters/go/v0.1.0
 ```text
 dry_run: true
 ```
+
+### After publish
+
+1. Make GitHub Packages public if the visibility job warns (UI).
+2. Update consumer messaging in DOWNLOADS only once packages exist (already worded as “after publish”).
+3. Optional: publish suite CLI to PyPI (not automated).
 
 Install instructions: [DOWNLOADS.md](DOWNLOADS.md).

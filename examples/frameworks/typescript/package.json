@@ -1,0 +1,16 @@
+{
+  "name": "mcp-bastion-suite-typescript-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx server.ts"
+  },
+  "dependencies": {
+    "@vaquarkhan/mcp-bastion-suite": "file:../../../adapters/typescript"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0"
+  }
+}

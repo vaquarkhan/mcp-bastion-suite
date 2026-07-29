@@ -1,0 +1,11 @@
+# Example pre-commit hooks for consumers of mcp-bastion-suite.
+# Install: pip install pre-commit && pre-commit install
+# Repo: https://github.com/vaquarkhan/mcp-bastion-suite
+
+- id: mcp-bastion-suite-validate
+  name: mcp-bastion-suite validate
+  description: Validate bastion.yaml against the PyPI mcp-bastion-python engine
+  entry: mcp-bastion-suite validate --config
+  language: system
+  files: (^|/)bastion\.ya?ml$
+  pass_filenames: true

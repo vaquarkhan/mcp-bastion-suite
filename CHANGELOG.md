@@ -9,3 +9,4 @@
 - Examples: declarative + frameworks packs with shared support-desk sample data.
 - README hero / architecture / multi-language / features JPG diagrams.
 - Publish pipeline: GitHub Packages (Maven / npm / NuGet) + Release assets + Go module tags (`docs/PUBLISHING.md`).
+- Pre-publish polish: honest DOWNLOADS status, TS `file:` example package, Docker CI smoke, e2e validate/scan, Go unit tests, `server.json`, hardened Maven version bump.

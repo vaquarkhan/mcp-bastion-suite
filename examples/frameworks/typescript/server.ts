@@ -1,15 +1,21 @@
 /**
  * Support-desk TypeScript demo — loads real sample customers/tickets.
- * Wire sidecarUrl to mcp-bastion-python (PyPI) for prompt/PII.
+ *
+ * From this repo (dev):
+ *   npm install ../../../adapters/typescript
+ * Or after publish:
+ *   npm install @vaquarkhan/mcp-bastion-suite
  *
  *   pip install "mcp-bastion-python>=3.3.1,<4"
+ *   mkdir -p .bastion/scan
  *   mcp-bastion-suite validate --config bastion.yaml
+ *   mcp-bastion-suite scan data/tools.json --format json -o .bastion/scan/tools.json
  *   npx --yes tsx server.ts
  */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createBastionSuite } from "../../../adapters/typescript/src/index.ts";
+import { createBastionSuite } from "@vaquarkhan/mcp-bastion-suite";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const desk = JSON.parse(readFileSync(join(here, "data", "support_desk.json"), "utf8"));

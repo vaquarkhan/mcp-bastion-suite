@@ -32,8 +32,25 @@ jobs:
       - name: Package
         working-directory: adapters/java
         run: |
-          sed -i "s|<version>0.1.0</version>|<version>${{ inputs.version }}</version>|" pom.xml
+          # Bump only the project <version> under <artifactId>mcp-bastion-suite</artifactId>
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, os
+          ver = os.environ["VERSION"]
+          path = Path("pom.xml")
+          text = path.read_text(encoding="utf-8")
+          pattern = (
+              r"(<artifactId>mcp-bastion-suite</artifactId>\s*"
+              r"<version>)[^<]+(</version>)"
+          )
+          new, n = re.subn(pattern, rf"\g<1>{ver}\g<2>", text, count=1)
+          if n != 1:
+              raise SystemExit(f"expected 1 project version bump, got {n}")
+          path.write_text(new, encoding="utf-8")
+          PY
           mvn -B -DskipTests clean package
+        env:
+          VERSION: ${{ inputs.version }}
       - name: Deploy to GitHub Packages
         if: ${{ inputs.dry_run == false }}
         working-directory: adapters/java
