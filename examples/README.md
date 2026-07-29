@@ -2,7 +2,7 @@
 
 Runnable packs that share **one policy** and **one CRM dataset**. Engine: PyPI [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/).
 
-![Multi-language](../docs/images/multi-language-suite.svg)
+![Multi-language](../docs/images/multi-language-suite.jpg)
 
 ## Shared sample data
 

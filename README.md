@@ -1,7 +1,7 @@
 # MCP Bastion Suite
 
 <p align="center">
-  <img src="./docs/images/hero-banner-suite.svg" alt="MCP Bastion Suite — multi-language security for MCP servers" width="100%"/>
+  <img src="./docs/images/hero-banner-suite.jpg" alt="MCP Bastion Suite — multi-language security for MCP servers" width="100%"/>
 </p>
 
 > **Multi-language MCP-Bastion security.** One shared `bastion.yaml`. Native adapters for Node, Java, Go, and .NET. **Engine always from PyPI:** [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/).
@@ -27,7 +27,7 @@
 
 **This repo never vendors Bastion source.** When MCP-Bastion publishes to PyPI, upgrades here pick it up via `mcp-bastion-python>=3.3.1,<4`. See [docs/PYPI_ENGINE.md](docs/PYPI_ENGINE.md).
 
-![Architecture](./docs/images/architecture-suite.svg)
+![Architecture](./docs/images/architecture-suite.jpg)
 
 ## Install
 
@@ -82,9 +82,9 @@ mcp-bastion-suite validate --config bastion.yaml
 mcp-bastion-suite scan examples/_shared/data/tools.json --format json -o .bastion/scan/catalog.json
 ```
 
-![Multi-language](./docs/images/multi-language-suite.svg)
+![Multi-language](./docs/images/multi-language-suite.jpg)
 
-![Features for any language](./docs/images/features-any-language.svg)
+![Features for any language](./docs/images/features-any-language.jpg)
 
 ## Language support
 
@@ -102,7 +102,7 @@ mcp-bastion-suite scan examples/_shared/data/tools.json --format json -o .bastio
 
 Full index: [docs/tutorials/README.md](docs/tutorials/README.md)
 
-![Feature overview](./docs/images/feature-overview-suite.svg)
+![Feature overview](./docs/images/feature-overview-suite.jpg)
 
 ## IDE & AI assistants
 

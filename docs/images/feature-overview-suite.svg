@@ -1,48 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 480" role="img" aria-labelledby="title desc">
-  <title id="title">MCP Bastion Suite feature overview</title>
-  <desc id="desc">Shared bastion.yaml, language adapters, Docker, and CI over the PyPI Bastion engine.</desc>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="500" viewBox="0 0 1400 500" role="img" aria-labelledby="title desc">
+  <title id="title">What ships in mcp-bastion-suite</title>
+  <desc id="desc">Shared policy, adapters, Docker, PyPI engine</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#9a3412"/>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#9A3412"/>
     </linearGradient>
+    <filter id="soft" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
   </defs>
-  <rect width="1400" height="480" rx="18" fill="url(#bg)"/>
-  <text x="700" y="48" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700">
+  <rect width="1400" height="500" rx="24" fill="url(#bg)"/>
+  <text x="700" y="48" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">
     What ships in mcp-bastion-suite
   </text>
 
-  <g font-family="Segoe UI, Arial, sans-serif">
-    <rect x="48" y="90" width="300" height="150" rx="14" fill="#0b1220" stroke="#fb923c"/>
-    <text x="198" y="130" text-anchor="middle" fill="#fdba74" font-size="18" font-weight="700">Shared policy</text>
-    <text x="198" y="165" text-anchor="middle" fill="#cbd5e1" font-size="14">bastion.yaml</text>
-    <text x="198" y="190" text-anchor="middle" fill="#94a3b8" font-size="13">Same controls every language</text>
-    <text x="198" y="215" text-anchor="middle" fill="#94a3b8" font-size="13">validate · scan · serve</text>
+  <g font-family="Segoe UI, Arial, sans-serif" filter="url(#soft)">
+    <rect x="48" y="90" width="300" height="170" rx="18" fill="#0F172A" stroke="#FB923C" stroke-width="2"/>
+    <text x="198" y="140" text-anchor="middle" fill="#FDBA74" font-size="20" font-weight="700">Shared policy</text>
+    <text x="198" y="175" text-anchor="middle" fill="#E2E8F0" font-size="15">bastion.yaml</text>
+    <text x="198" y="205" text-anchor="middle" fill="#94A3B8" font-size="13">Same controls every language</text>
+    <text x="198" y="230" text-anchor="middle" fill="#94A3B8" font-size="13">validate / scan / serve</text>
 
-    <rect x="380" y="90" width="300" height="150" rx="14" fill="#0b1220" stroke="#34d399"/>
-    <text x="530" y="130" text-anchor="middle" fill="#6ee7b7" font-size="18" font-weight="700">Language adapters</text>
-    <text x="530" y="165" text-anchor="middle" fill="#cbd5e1" font-size="14">TS · Java · Go · .NET</text>
-    <text x="530" y="190" text-anchor="middle" fill="#94a3b8" font-size="13">Thin  no pillar fork</text>
-    <text x="530" y="215" text-anchor="middle" fill="#94a3b8" font-size="13">examples/frameworks/*</text>
+    <rect x="380" y="90" width="300" height="170" rx="18" fill="#0F172A" stroke="#34D399" stroke-width="2"/>
+    <text x="530" y="140" text-anchor="middle" fill="#6EE7B7" font-size="20" font-weight="700">Language adapters</text>
+    <text x="530" y="175" text-anchor="middle" fill="#E2E8F0" font-size="15">TS / Java / Go / .NET</text>
+    <text x="530" y="205" text-anchor="middle" fill="#94A3B8" font-size="13">Thin - no pillar fork</text>
+    <text x="530" y="230" text-anchor="middle" fill="#94A3B8" font-size="13">examples/frameworks/*</text>
 
-    <rect x="712" y="90" width="300" height="150" rx="14" fill="#0b1220" stroke="#a78bfa"/>
-    <text x="862" y="130" text-anchor="middle" fill="#c4b5fd" font-size="18" font-weight="700">Docker + Action</text>
-    <text x="862" y="165" text-anchor="middle" fill="#cbd5e1" font-size="14">pip install engine @ build</text>
-    <text x="862" y="190" text-anchor="middle" fill="#94a3b8" font-size="13">CI validate / doctor</text>
-    <text x="862" y="215" text-anchor="middle" fill="#94a3b8" font-size="13">action.yml</text>
+    <rect x="712" y="90" width="300" height="170" rx="18" fill="#0F172A" stroke="#A78BFA" stroke-width="2"/>
+    <text x="862" y="140" text-anchor="middle" fill="#C4B5FD" font-size="20" font-weight="700">Docker + Action</text>
+    <text x="862" y="175" text-anchor="middle" fill="#E2E8F0" font-size="15">pip install engine at build</text>
+    <text x="862" y="205" text-anchor="middle" fill="#94A3B8" font-size="13">CI validate / doctor</text>
+    <text x="862" y="230" text-anchor="middle" fill="#94A3B8" font-size="13">action.yml</text>
 
-    <rect x="1044" y="90" width="300" height="150" rx="14" fill="#0b1220" stroke="#60a5fa"/>
-    <text x="1194" y="130" text-anchor="middle" fill="#93c5fd" font-size="18" font-weight="700">PyPI engine</text>
-    <text x="1194" y="165" text-anchor="middle" fill="#cbd5e1" font-size="14">mcp-bastion-python</text>
-    <text x="1194" y="190" text-anchor="middle" fill="#94a3b8" font-size="13">Not published from this repo</text>
-    <text x="1194" y="215" text-anchor="middle" fill="#94a3b8" font-size="13">Upgrade = Bastion updates</text>
+    <rect x="1044" y="90" width="308" height="170" rx="18" fill="#0F172A" stroke="#60A5FA" stroke-width="2"/>
+    <text x="1198" y="140" text-anchor="middle" fill="#93C5FD" font-size="20" font-weight="700">PyPI engine</text>
+    <text x="1198" y="175" text-anchor="middle" fill="#E2E8F0" font-size="15">mcp-bastion-python</text>
+    <text x="1198" y="205" text-anchor="middle" fill="#94A3B8" font-size="13">Not published from this repo</text>
+    <text x="1198" y="230" text-anchor="middle" fill="#94A3B8" font-size="13">Upgrade = Bastion updates</text>
   </g>
 
-  <rect x="48" y="280" width="1304" height="150" rx="14" fill="#0b1220" stroke="#334155"/>
-  <text x="700" y="330" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">
-    Tutorials per language · realistic sample data · fail early in CI
+  <g filter="url(#soft)">
+    <rect x="48" y="300" width="1304" height="150" rx="18" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  </g>
+  <text x="700" y="360" text-anchor="middle" fill="#F8FAFC" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">
+    Tutorials per language  |  realistic support-desk sample data  |  fail early in CI
   </text>
-  <text x="700" y="370" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="15">
-    docs/tutorials/ · examples/frameworks/*/data/ · docs/PYPI_ENGINE.md
+  <text x="700" y="400" text-anchor="middle" fill="#94A3B8" font-family="Segoe UI, Arial, sans-serif" font-size="15">
+    docs/tutorials/  |  examples/frameworks/*/data/  |  docs/PYPI_ENGINE.md
   </text>
 </svg>

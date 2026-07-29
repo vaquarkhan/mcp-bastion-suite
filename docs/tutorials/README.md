@@ -3,7 +3,7 @@
 Step-by-step guides for protecting MCP servers with **mcp-bastion-suite**.  
 Engine: [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/) from PyPI — [PYPI_ENGINE.md](../PYPI_ENGINE.md).
 
-![Features](../images/features-any-language.svg)
+![Features](../images/features-any-language.jpg)
 
 ## Start here
 
