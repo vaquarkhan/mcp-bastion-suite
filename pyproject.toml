@@ -70,6 +70,7 @@ include = [
   "docs",
   "adapters",
   "examples",
+  "requirements",
   "action.yml",
 ]
 

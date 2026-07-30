@@ -31,7 +31,10 @@ def test_cli_version(capsys):
 def test_cli_doctor_suite_only(capsys):
     code = main(["doctor", "--suite-only"])
     assert code == 0
-    out = capsys.readouterr().out
+    captured = capsys.readouterr()
+    out = captured.out
     assert "mcp-bastion-python" in out
     assert "mcp-bastion-suite" in out
     assert "connectors layer" in out
+    # Security default: surface pip-audit presence (warn on stderr if missing).
+    assert "pip-audit" in (captured.out + captured.err)

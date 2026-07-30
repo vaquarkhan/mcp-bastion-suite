@@ -49,7 +49,7 @@
     },
     {
       "name": "run_sql",
-      "description": "DANGEROUS demo tool — should be blocked by agent IAM / content filter for support bots.",
+      "description": "DANGEROUS capability demo — static scan typically flags unbounded string params; block SQL-exec at runtime via agent_iam / content_filter (not claimed by scan alone).",
       "inputSchema": {
         "type": "object",
         "properties": {

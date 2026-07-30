@@ -39,4 +39,4 @@ jobs:
             ${{ steps.meta.outputs.image }}:${{ steps.meta.outputs.tag }}
             ${{ steps.meta.outputs.image }}:latest
           build-args: |
-            BASTION_ENGINE_SPEC=mcp-bastion-python>=3.3.1,<4
+            BASTION_ENGINE_SPEC=

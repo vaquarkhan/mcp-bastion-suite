@@ -162,7 +162,9 @@ jobs:
     steps:
       - name: Make GitHub Packages public
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # GITHUB_TOKEN usually cannot change package visibility; set repo secret
+          # PACKAGES_TOKEN (classic PAT with write:packages) or flip visibility in the UI.
+          GH_TOKEN: ${{ secrets.PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set +e
           for spec in \
@@ -176,7 +178,7 @@ jobs:
             gh api --method PUT \
               "/user/packages/${type}/${name}/visibility" \
               -f visibility=public \
-              || echo "::warning::Could not set visibility for $type/$name (UI may be required)"
+              || echo "::warning::Could not set visibility for $type/$name — set PACKAGES_TOKEN or use Packages UI"
           done
 
   release:

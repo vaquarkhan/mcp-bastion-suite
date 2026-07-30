@@ -1,6 +1,25 @@
-# PyPI engine — automatic update flow
+# PyPI engine — update flow and pinning
 
-**Rule:** The Bastion security brain lives only in [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/) on PyPI. This suite repo is adapters + packaging. **Do not copy** `src/mcp_bastion` from [MCP-Bastion](https://github.com/vaquarkhan/MCP-Bastion) into this tree.
+**Rule:** The Bastion security brain lives only in [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/) on PyPI. This suite repo is **connectors** (CLI passthrough + language adapters that shell out to that CLI). **Do not copy** `src/mcp_bastion` from [MCP-Bastion](https://github.com/vaquarkhan/MCP-Bastion) into this tree.
+
+## What this suite is (and is not)
+
+| Layer | Responsibility |
+|-------|----------------|
+| **MCP-Bastion / PyPI** | Scan → Test → Enforce, prompt guard, PII, IAM, rate limits, dashboard |
+| **mcp-bastion-suite** | Shared `bastion.yaml`, tutorials/examples, Docker/Action, thin adapters that call `mcp-bastion-suite` / sidecar |
+
+Adapters are not a second security engine. For significant security capability claims, cite the **engine** repo.
+
+## Pinning (security / supply chain)
+
+| Surface | Default |
+|---------|---------|
+| **Reproducible** | [`requirements/engine.txt`](../requirements/engine.txt) pins `mcp-bastion-python==…` for Docker + GitHub Action |
+| **Library range** | `pyproject.toml`: `mcp-bastion-python>=3.3.1,<4` for flexible app installs |
+| **Override** | Docker `--build-arg BASTION_ENGINE_SPEC=…` or Action `engine-spec` input |
+
+Bump the pin intentionally when adopting a new Bastion release; do not rely on silent floating minors in production images.
 
 ## Flow
 
@@ -8,50 +27,32 @@
 GitHub: vaquarkhan/MCP-Bastion
         │  release / Trusted Publishing
         ▼
-PyPI:   mcp-bastion-python  (e.g. 3.3.1 → 3.4.0)
-        │  pip install / Docker rebuild / Dependabot
+PyPI:   mcp-bastion-python
+        │  pin (engine.txt) or range (pyproject)
         ▼
-This repo: mcp-bastion-suite (+ language adapters)
-        │
+This repo: mcp-bastion-suite (+ language adapters → CLI)
         ▼
-Customer apps (Java, Node, Go, .NET, Python)
+Customer apps
 ```
 
-## How upgrades land here
+## CLI resolution (adapters)
 
-| Surface | Mechanism |
-|---------|-----------|
-| **Python dependency** | `pyproject.toml`: `mcp-bastion-python>=3.3.1,<4` |
-| **Local / CI** | `pip install -U "mcp-bastion-python>=3.3.1,<4"` |
-| **Docker** | `Dockerfile` runs `pip install` from PyPI at image build |
-| **Dependabot** | `.github/dependabot.yml` opens PRs when the engine bumps |
-| **Adapters** | Call sidecar / CLI / proxy that **is** the PyPI package — no reimplemented pillars |
+Adapters look up the suite command in this order:
 
-## Verify which engine you have
+1. Constructor / `command` option  
+2. `MCP_BASTION_SUITE_CMD` (full path recommended on Windows)  
+3. `.venv` / `venv` Scripts or bin  
+4. `PATH` (`mcp-bastion-suite`)  
+5. `python -m mcp_bastion_suite`
+
+## Verify
 
 ```bash
 mcp-bastion-suite --version
-# mcp-bastion-suite 0.1.0 (engine mcp-bastion-python 3.3.1)
+mcp-bastion-suite doctor --suite-only   # warns if pip-audit missing
 ```
 
-```bash
-python -c "from importlib.metadata import version; print(version('mcp-bastion-python'))"
-```
+## What never belongs here
 
-## Major bumps
-
-When Bastion ships a **new major** on PyPI (e.g. `4.x`), update the suite range intentionally:
-
-```toml
-"mcp-bastion-python>=4.0.0,<5"
-```
-
-Until then, compatible `3.x` releases flow in within `>=3.3.1,<4` on the next install or image rebuild.
-
-## What never belongs in this repo
-
-- Vendored copies of `mcp_bastion/`
-- Git submodules of MCP-Bastion as the runtime engine
-- Reimplementing prompt guard / PII / IAM in Java/Go/.NET
-
-Native adapters only **wire** identity, config paths, and process/sidecar lifecycle to the PyPI engine.
+- Vendored `mcp_bastion/`
+- Reimplementing prompt guard / PII / IAM in Java/Go/.NET/TS

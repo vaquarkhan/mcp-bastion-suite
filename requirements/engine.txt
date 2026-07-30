@@ -1,0 +1,4 @@
+# Exact engine pin for reproducible Docker / Action / CI images.
+# Library consumers may still use the pyproject range (>=3.3.1,<4).
+# Bump intentionally when adopting a new Bastion patch/minor.
+mcp-bastion-python==3.3.1

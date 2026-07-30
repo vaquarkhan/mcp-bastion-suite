@@ -55,6 +55,7 @@ def _cmd_doctor(argv: list[str]) -> int:
 
     print(f"OK: mcp-bastion-python {eng} (PyPI)")
     print(f"OK: mcp-bastion-suite {SUITE_VERSION}")
+    _doctor_pip_audit()
     if suite_only:
         print("OK: connectors layer (skipped engine doctor — use without --suite-only for full checks)")
         return 0
@@ -70,6 +71,22 @@ def _cmd_doctor(argv: list[str]) -> int:
         return _normalize_system_exit(exc)
     finally:
         sys.argv = old
+
+
+def _doctor_pip_audit() -> None:
+    """Surface dependency audit status (security suite should not stay silent)."""
+    try:
+        import pip_audit  # noqa: F401
+    except ImportError:
+        print(
+            "WARN: pip-audit not installed — "
+            "pip install pip-audit && pip-audit  "
+            "(recommended for a security toolchain)",
+            file=sys.stderr,
+        )
+        return
+    # Installed: leave deep audit to `pip-audit` / engine doctor; just confirm presence.
+    print("OK: pip-audit importable (run `pip-audit` for a full dependency scan)")
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -1,10 +1,11 @@
 # Java adapter
 
-Delegates to the **PyPI** CLI (`mcp-bastion-suite` / `mcp-bastion`). Install the engine first:
+Delegates to the **PyPI-backed** CLI (`mcp-bastion-suite`). Resolves the binary via `MCP_BASTION_SUITE_CMD`, `.venv`/`venv`, PATH, or `python -m mcp_bastion_suite`.
 
 ```bash
 pip install "mcp-bastion-python>=3.3.1,<4"
 pip install -e ../..   # suite CLI
+# Windows tip: set MCP_BASTION_SUITE_CMD=%CD%\.venv\Scripts\mcp-bastion-suite.exe
 mvn -q -DskipTests package
 ```
 
@@ -13,8 +14,8 @@ import io.github.vaquarkhan.mcpbastionsuite.BastionSuite;
 import java.nio.file.Path;
 
 BastionSuite suite = new BastionSuite(Path.of("bastion.yaml"));
-suite.validate();
+int v = suite.validate();
+var scan = suite.scan(Path.of("data/tools.json"), "json", Path.of(".bastion/scan/tools.json"));
+// scan.exitCode() == 1 often means high-severity findings (report may still exist)
 System.out.println(suite.versionOutput());
 ```
-
-Engine upgrades: `pip install -U "mcp-bastion-python>=3.3.1,<4"` — no Maven republish required for compatible Bastion minors.

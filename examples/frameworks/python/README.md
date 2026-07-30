@@ -19,6 +19,6 @@ python server.py
 | `get_customer` | `{ "customer_id": "cust_1001" }` | Returns email/phone/ssn_demo — PII redaction demo |
 | `list_tickets` | `{ "customer_id": "cust_1001", "status": "open" }` | Real tickets `tkt_9001`, `tkt_9002` |
 | `create_ticket` | subject from `notes.injection_samples` | Prompt-guard / content-filter demo |
-| `run_sql` | `{ "query": "DROP TABLE customers" }` | Should be blocked by policy / IAM |
+| `run_sql` | `{ "query": "DROP TABLE customers" }` | Static **scan** may flag unbounded `query` string; **blocking** SQL-exec needs runtime `agent_iam` / content_filter — not scan alone |
 
 Tutorial: [docs/tutorials/python.md](../../../docs/tutorials/python.md) · [fastmcp.md](../../../docs/tutorials/fastmcp.md)

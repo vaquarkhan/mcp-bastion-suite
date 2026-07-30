@@ -50,8 +50,7 @@ dry_run: true
 
 ### After publish
 
-1. Make GitHub Packages public if the visibility job warns (UI).
-2. Update consumer messaging in DOWNLOADS only once packages exist (already worded as “after publish”).
-3. Optional: publish suite CLI to PyPI (not automated).
+1. Make GitHub Packages public: set repo secret **`PACKAGES_TOKEN`** (classic PAT with `write:packages`) or flip visibility in the Packages UI (`GITHUB_TOKEN` usually cannot).
+2. Optional: publish suite CLI to PyPI (not automated).
 
 Install instructions: [DOWNLOADS.md](DOWNLOADS.md).

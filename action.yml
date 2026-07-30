@@ -11,9 +11,9 @@ inputs:
     required: false
     default: 'bastion.yaml'
   engine-spec:
-    description: 'PyPI install spec for the Bastion engine'
+    description: 'PyPI install spec for the Bastion engine (empty = requirements/engine.txt pin)'
     required: false
-    default: 'mcp-bastion-python>=3.3.1,<4'
+    default: ''
 runs:
   using: 'composite'
   steps:
@@ -25,7 +25,11 @@ runs:
       shell: bash
       run: |
         pip install --upgrade pip
-        pip install "${{ inputs.engine-spec }}"
+        if [ -n "${{ inputs.engine-spec }}" ]; then
+          pip install "${{ inputs.engine-spec }}"
+        else
+          pip install -r "${{ github.action_path }}/requirements/engine.txt"
+        fi
         pip install "${{ github.action_path }}"
         mcp-bastion-suite --version
     - name: Run suite command

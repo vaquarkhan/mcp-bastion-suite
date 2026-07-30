@@ -10,7 +10,7 @@ mkdir -p .bastion/scan
 mcp-bastion-suite scan data/tools.json --format json -o .bastion/scan/tools.json
 ```
 
-Sample customer: `cust_1001` (Amina Hassan). Dangerous tool: `run_sql`.
+Sample customer: `cust_1001` (Amina Hassan). Tool `run_sql` is a **runtime** IAM/content-filter demo; static scan usually only flags its unbounded `query` string — see tool description in `data/tools.json`.
 
 ```bash
 mcp-bastion-suite serve --config bastion.yaml --proxy http://127.0.0.1:9000/mcp --http 8080
