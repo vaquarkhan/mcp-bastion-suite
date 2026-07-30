@@ -20,10 +20,11 @@ mcp-bastion-suite validate --config bastion.yaml
 mcp-bastion-suite scan data/tools.json --format json -o .bastion/scan/tools.json
 ```
 
-## 3. Java adapter
+## 3. Java adapter + runnable demo
 
 ```bash
-cd adapters/java && mvn -q -DskipTests package
+cd adapters/java && mvn -q -DskipTests install
+cd ../../examples/frameworks/java && mvn -q exec:java
 ```
 
 ```java

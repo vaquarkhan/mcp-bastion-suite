@@ -11,3 +11,4 @@
 - Publish pipeline: GitHub Packages (Maven / npm / NuGet) + Release assets + Go module tags (`docs/PUBLISHING.md`).
 - Pre-publish polish: honest DOWNLOADS status, TS `file:` example package, Docker CI smoke, e2e validate/scan, Go unit tests, `server.json`, hardened Maven version bump.
 - Adapter parity: TS/Java/Go/.NET expose validate and scan; CLI resolution via env/venv/PATH/`python -m`; engine pin in `requirements/engine.txt`; doctor warns if `pip-audit` missing; demo `run_sql` text matches what static scan detects.
+- Runnable examples: Java/Kotlin/Spring Boot Maven apps + NestJS Nest app (CI builds them).

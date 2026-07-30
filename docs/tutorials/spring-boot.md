@@ -7,12 +7,14 @@
 ```bash
 pip install "mcp-bastion-python>=3.3.1,<4"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
-cd examples/frameworks/spring-boot
-mcp-bastion-suite validate --config bastion.yaml
-mcp-bastion-suite scan data/tools.json
+cd adapters/java && mvn -DskipTests install
+cd ../../examples/frameworks/spring-boot
+mvn -q spring-boot:run
 ```
 
-### Bastion proxy in front of Spring MCP
+On startup the app validates `bastion.yaml`, scans `data/tools.json`, and prints customer `cust_1001`.
+
+### Bastion proxy in front of a Spring MCP server
 
 ```bash
 # Terminal 1: Spring MCP with get_customer / list_tickets on :9000
@@ -26,9 +28,5 @@ mcp-bastion-suite serve --config bastion.yaml \
 ```java
 Assertions.assertEquals(0, new BastionSuite(Path.of("bastion.yaml")).validate());
 ```
-
-### Smoke with real data
-
-After proxy is up, call tool `get_customer` with `{"customer_id":"cust_1001"}` through Bastion — expect PII handling per `bastion.yaml`.
 
 Also: [spring-ai.md](spring-ai.md) · [java.md](java.md)

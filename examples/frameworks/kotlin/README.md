@@ -1,12 +1,14 @@
 # Kotlin example — support desk data
 
-> **Demo sketch:** [Main.kt](./Main.kt) is illustrative — compile against the Maven adapter (`adapters/java`); this folder is not a standalone Gradle/Maven module.
+Runnable Maven + Kotlin app (same Java adapter artifact).
 
 ```bash
 pip install "mcp-bastion-python>=3.3.1,<4"
-mcp-bastion-suite validate --config bastion.yaml
-mkdir -p .bastion/scan
-mcp-bastion-suite scan data/tools.json --format json -o .bastion/scan/tools.json
+pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
+
+cd adapters/java && mvn -DskipTests install
+cd ../../examples/frameworks/kotlin
+mvn -q exec:java
 ```
 
 Tutorial: [kotlin.md](../../../docs/tutorials/kotlin.md)

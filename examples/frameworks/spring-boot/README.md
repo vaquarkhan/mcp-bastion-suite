@@ -1,13 +1,14 @@
 # Spring Boot example — support desk data
 
-> **Stub pack:** policy + CRM sample data only (no Spring Boot app sources). Use this with [spring-boot.md](../../../docs/tutorials/spring-boot.md) or wire your own app against the Maven adapter (`adapters/java`).
+Minimal Spring Boot app: on startup runs Bastion `validate` + `scan`, then prints sample CRM customer `cust_1001`.
 
 ```bash
 pip install "mcp-bastion-python>=3.3.1,<4"
-mcp-bastion-suite validate --config bastion.yaml
-mkdir -p .bastion/scan
-mcp-bastion-suite scan data/tools.json --format json -o .bastion/scan/tools.json
-mcp-bastion-suite serve --config bastion.yaml --proxy http://127.0.0.1:9000/mcp --http 8080
+pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
+
+cd adapters/java && mvn -DskipTests install
+cd ../../examples/frameworks/spring-boot
+mvn -q spring-boot:run
 ```
 
-Smoke IDs: `cust_1001`, `tkt_9001`, `ord_55002`.
+Smoke IDs: `cust_1001`, `tkt_9001`, `ord_55002`. Tutorial: [spring-boot.md](../../../docs/tutorials/spring-boot.md)

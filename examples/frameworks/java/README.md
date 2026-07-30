@@ -1,19 +1,17 @@
 # Java example — support desk data
 
-> **Demo sketch:** [Demo.java](./Demo.java) is illustrative — compile against `adapters/java` (Maven) or your own module; this folder is not a standalone Maven project.
+Runnable Maven app that calls the suite adapter (`validate` + `scan`) and prints `cust_1001`.
 
 ```bash
 pip install "mcp-bastion-python>=3.3.1,<4"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
-mcp-bastion-suite validate --config bastion.yaml
-mkdir -p .bastion/scan
-mcp-bastion-suite scan data/tools.json --format json -o .bastion/scan/tools.json
+
+# from repo root
+cd adapters/java && mvn -DskipTests install
+cd ../../examples/frameworks/java
+mvn -q exec:java
 ```
 
-Sample customer: `cust_1001` (Amina Hassan). Tool `run_sql` is a **runtime** IAM/content-filter demo; static scan usually only flags its unbounded `query` string — see tool description in `data/tools.json`.
-
-```bash
-mcp-bastion-suite serve --config bastion.yaml --proxy http://127.0.0.1:9000/mcp --http 8080
-```
+Tool `run_sql` is a **runtime** IAM/content-filter demo; static scan usually only flags its unbounded `query` string.
 
 Tutorial: [docs/tutorials/java.md](../../../docs/tutorials/java.md)

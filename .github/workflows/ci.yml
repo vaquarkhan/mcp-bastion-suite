@@ -50,16 +50,6 @@ jobs:
           pip install pip-audit
           pip-audit --progress-spinner off || true
 
-  typescript:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - working-directory: adapters/typescript
-        run: npm ci && npm run build
-
   java:
     runs-on: ubuntu-latest
     steps:
@@ -70,7 +60,25 @@ jobs:
           java-version: "17"
           cache: maven
       - working-directory: adapters/java
-        run: mvn -B -DskipTests package
+        run: mvn -B -DskipTests install
+      - name: Build JVM examples
+        run: |
+          mvn -B -q -f examples/frameworks/java/pom.xml -DskipTests package
+          mvn -B -q -f examples/frameworks/kotlin/pom.xml -DskipTests package
+          mvn -B -q -f examples/frameworks/spring-boot/pom.xml -DskipTests package
+
+  typescript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - working-directory: adapters/typescript
+        run: npm ci && npm run build
+      - name: Build NestJS example
+        working-directory: examples/frameworks/nestjs
+        run: npm install && npm run build
 
   go:
     runs-on: ubuntu-latest

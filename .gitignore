@@ -21,3 +21,7 @@ adapters/dotnet/**/obj/
 bastion.yaml
 !bastion.yaml.example
 !examples/**/bastion.yaml
+
+target/
+**/target/
+
