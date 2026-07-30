@@ -69,11 +69,11 @@ public sealed class BastionSuite
         "  Put Scripts/bin on PATH, or set MCP_BASTION_SUITE_CMD to the full path\n" +
         "  (Windows: .venv\\Scripts\\mcp-bastion-suite.exe)";
 
-    private static string[] ResolveCommand(string? explicit)
+    private static string[] ResolveCommand(string? commandOverride)
     {
-        if (!string.IsNullOrWhiteSpace(explicit))
+        if (!string.IsNullOrWhiteSpace(commandOverride))
         {
-            return new[] { explicit.Trim() };
+            return new[] { commandOverride.Trim() };
         }
 
         var env = Environment.GetEnvironmentVariable("MCP_BASTION_SUITE_CMD");
