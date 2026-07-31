@@ -1,7 +1,7 @@
 /**
  * Support-desk TypeScript demo — loads real sample customers/tickets.
  *
- *   pip install "mcp-bastion-python>=3.3.1,<4"
+ *   pip install "mcp-bastion-python>=4.0.0,<5"
  *   pip install -e <suite-root>   # or git+…mcp-bastion-suite
  *   npm install
  *   mkdir -p .bastion/scan
@@ -43,4 +43,4 @@ console.log("scan exit (1 often = high findings):", scan.exitCode);
 console.log("sidecar:", suite.sidecarUrl || "(set MCP_BASTION_SIDECAR for ML pillars / wrap)");
 console.log("sample customer:", getCustomer("cust_1001"));
 console.log("open tickets:", listTickets("cust_1001", "open"));
-console.log("upgrade:", "pip install -U \"mcp-bastion-python>=3.3.1,<4\"");
+console.log("upgrade:", "pip install -U \"mcp-bastion-python>=4.0.0,<5\"");

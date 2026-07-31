@@ -5,7 +5,7 @@ Sample dataset: [`data/support_desk.json`](./data/support_desk.json) (customers,
 ## Run
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4" mcp
+pip install "mcp-bastion-python>=4.0.0,<5" mcp
 pip install -e ../../..
 mcp-bastion-suite validate --config bastion.yaml
 mcp-bastion-suite scan data/tools.json --format json -o .bastion/scan/tools.json

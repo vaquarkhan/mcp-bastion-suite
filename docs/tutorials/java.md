@@ -7,7 +7,7 @@ The Java adapter shells out to `mcp-bastion-suite`. Runtime enforcement uses Bas
 ## 1. Install
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 mcp-bastion-suite --version
 ```

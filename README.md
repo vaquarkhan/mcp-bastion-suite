@@ -30,14 +30,14 @@
 | **[MCP-Bastion](https://github.com/vaquarkhan/MCP-Bastion)** | Security engine on **[PyPI](https://pypi.org/project/mcp-bastion-python/)** — Scan → Test → Enforce, middleware, dashboard |
 | **This repo ([mcp-bastion-suite](https://github.com/vaquarkhan/mcp-bastion-suite))** | Connectors — `bastion.yaml`, language adapters, tutorials, examples, Docker, GitHub Action |
 
-**This repo never vendors Bastion source.** Connectors are thin CLI/sidecar wrappers; security pillars live in [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/). Reproducible images/Actions pin an exact engine via [`requirements/engine.txt`](requirements/engine.txt); library installs may use `>=3.3.1,<4`. See [docs/PYPI_ENGINE.md](docs/PYPI_ENGINE.md).
+**This repo never vendors Bastion source.** Connectors are thin CLI/sidecar wrappers; security pillars live in [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/). Reproducible images/Actions pin an exact engine via [`requirements/engine.txt`](requirements/engine.txt); library installs may use `>=4.0.0,<5`. See [docs/PYPI_ENGINE.md](docs/PYPI_ENGINE.md).
 
 ![Architecture](./docs/images/architecture-suite.jpg)
 
 ## Install
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 mcp-bastion-suite --version
 mcp-bastion-suite doctor
@@ -146,7 +146,7 @@ Works with **Cursor**, **VS Code**, **GitHub Copilot**, **JetBrains**, **Zed**, 
 ## Upgrade the engine
 
 ```bash
-pip install -U "mcp-bastion-python>=3.3.1,<4"
+pip install -U "mcp-bastion-python>=4.0.0,<5"
 mcp-bastion-suite --version
 ```
 

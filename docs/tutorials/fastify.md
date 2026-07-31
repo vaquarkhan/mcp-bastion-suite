@@ -3,7 +3,7 @@
 **Same stack as TypeScript.** Example data: [examples/frameworks/typescript](../../examples/frameworks/typescript/).
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 cd examples/frameworks/typescript
 mcp-bastion-suite validate --config bastion.yaml

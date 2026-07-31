@@ -1,6 +1,6 @@
 {
   "name": "@vaquarkhan/mcp-bastion-suite",
-  "version": "0.1.0",
+version = "0.2.0"
   "description": "TypeScript/Node connector for MCP-Bastion — shared bastion.yaml + sidecar pointing at PyPI mcp-bastion-python",
   "type": "module",
   "main": "dist/index.js",

@@ -5,7 +5,7 @@ FROM python:3.12-slim
 WORKDIR /app
 
 # Default: exact pin from requirements/engine.txt (reproducible security image).
-# Override with e.g. --build-arg BASTION_ENGINE_SPEC="mcp-bastion-python>=3.3.1,<4"
+# Override with e.g. --build-arg BASTION_ENGINE_SPEC="mcp-bastion-python>=4.0.0,<5"
 ARG BASTION_ENGINE_SPEC=""
 
 COPY requirements/engine.txt /tmp/engine.txt

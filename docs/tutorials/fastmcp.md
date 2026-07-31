@@ -3,7 +3,7 @@
 **Example:** [examples/frameworks/python](../../examples/frameworks/python/)
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4" mcp
+pip install "mcp-bastion-python>=4.0.0,<5" mcp
 cd examples/frameworks/python
 mcp-bastion-suite validate --config bastion.yaml
 python server.py

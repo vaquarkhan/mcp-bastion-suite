@@ -17,7 +17,7 @@ Sample IDs: `cust_1001`, `tkt_9001`, `ord_55001` in `data/support_desk.json`.
 ## 1. Install engine (PyPI) + suite
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 mcp-bastion-suite --version
 ```
@@ -83,6 +83,6 @@ wrapWithMcpBastion(server, {
 ## Upgrade engine
 
 ```bash
-pip install -U "mcp-bastion-python>=3.3.1,<4"
+pip install -U "mcp-bastion-python>=4.0.0,<5"
 # Restart sidecar — no TypeScript republish for compatible minors
 ```

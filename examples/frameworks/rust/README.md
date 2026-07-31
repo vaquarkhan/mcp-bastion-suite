@@ -1,7 +1,7 @@
 # Rust example — support desk data
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 bash validate.sh
 mcp-bastion-suite scan data/tools.json
 ```

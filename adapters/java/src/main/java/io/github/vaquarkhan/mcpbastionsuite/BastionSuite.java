@@ -78,12 +78,12 @@ public final class BastionSuite {
     }
 
     public static String engineUpgradeHint() {
-        return "pip install -U \"mcp-bastion-python>=3.3.1,<4\"";
+        return "pip install -U \"mcp-bastion-python>=4.0.0,<5\"";
     }
 
     public static String cliMissingMessage() {
         return "Bastion CLI not found or not runnable.\n"
-                + "  1) pip install \"mcp-bastion-python>=3.3.1,<4\"\n"
+                + "  1) pip install \"mcp-bastion-python>=4.0.0,<5\"\n"
                 + "  2) pip install git+https://github.com/vaquarkhan/mcp-bastion-suite.git\n"
                 + "  3) Put the Scripts/bin directory on PATH, or set MCP_BASTION_SUITE_CMD to the full path\n"
                 + "     (Windows: .venv\\Scripts\\mcp-bastion-suite.exe)";

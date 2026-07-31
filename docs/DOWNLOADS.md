@@ -1,28 +1,29 @@
-# Downloads (v0.1.0)
+# Downloads
 
-Same publish matrix as [mcp-test-suite](https://github.com/vaquarkhan/mcp-test-suite) — connectors here; **engine on PyPI**.
+Connectors here; **engine on PyPI** ([mcp-bastion-python](https://pypi.org/project/mcp-bastion-python/) **4.x**).
 
 | Registry | Package | Status |
 |----------|---------|--------|
-| **PyPI (engine)** | [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/) | **Available** |
-| **git (suite CLI)** | `mcp-bastion-suite` | **Available** |
-| **Maven (GitHub Packages)** | `io.github.vaquarkhan:mcp-bastion-suite:0.1.0` | **Available** |
-| **npm (GitHub Packages)** | `@vaquarkhan/mcp-bastion-suite@0.1.0` | **Available** |
-| **NuGet (GitHub Packages)** | `McpBastionSuite` 0.1.0 | **Available** |
-| **Go modules** | `…/adapters/go@v0.1.0` | **Available** (`adapters/go/v0.1.0`) |
-| **Release assets** | [v0.1.0](https://github.com/vaquarkhan/mcp-bastion-suite/releases/tag/v0.1.0) | **Available** |
-| **GHCR** | `ghcr.io/vaquarkhan/mcp-bastion-suite:0.1.0` | **Available** |
-| **GitHub Action** | `vaquarkhan/mcp-bastion-suite@v0.1.0` / `@main` | **Available** |
+| **PyPI (engine)** | `mcp-bastion-python` **4.0.0+** | **Available** |
+| **git (suite CLI)** | `mcp-bastion-suite` **0.2.0** (`main`) | **Available** (git) |
+| **Maven (GitHub Packages)** | `io.github.vaquarkhan:mcp-bastion-suite` | **0.1.0** published — run Publish workflow for **0.2.0** |
+| **npm (GitHub Packages)** | `@vaquarkhan/mcp-bastion-suite` | **0.1.0** published — run Publish workflow for **0.2.0** |
+| **NuGet (GitHub Packages)** | `McpBastionSuite` | **0.1.0** published — run Publish workflow for **0.2.0** |
+| **Go modules** | `…/adapters/go@v*` | Tag `adapters/go/v0.2.0` after publish |
+| **Release / GHCR** | `v0.1.0` / `:0.1.0` | Republish for **0.2.0** + engine pin 4.0.0 |
+| **GitHub Action** | `vaquarkhan/mcp-bastion-suite@main` | Picks up `requirements/engine.txt` on next use of `@main` |
 
-GitHub Packages installs need a PAT with `read:packages`. Release assets do not. If a package is still private, set visibility in the GitHub Packages UI.
+Full publish steps: **[PUBLISHING.md](PUBLISHING.md)**.
+
+GitHub Packages installs need a PAT with `read:packages`. Release assets do not.
 
 ---
 
 ## 0. Engine (required for every language)
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
-pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
+pip install -U "mcp-bastion-python>=4.0.0,<5"
+pip install -U "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 mcp-bastion-suite --version
 mcp-bastion-suite doctor --suite-only
 ```
@@ -41,11 +42,9 @@ mcp-bastion-suite doctor --suite-only
 <dependency>
   <groupId>io.github.vaquarkhan</groupId>
   <artifactId>mcp-bastion-suite</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version> <!-- after Publish workflow; until then use 0.1.0 or mvn install from adapters/java -->
 </dependency>
 ```
-
-Or download the JAR from the [v0.1.0 release](https://github.com/vaquarkhan/mcp-bastion-suite/releases/tag/v0.1.0).
 
 ---
 
@@ -58,28 +57,18 @@ Or download the JAR from the [v0.1.0 release](https://github.com/vaquarkhan/mcp-
 ```
 
 ```bash
-npm install @vaquarkhan/mcp-bastion-suite@0.1.0
+npm install @vaquarkhan/mcp-bastion-suite@0.2.0
+# until 0.2.0 is published: @0.1.0 or file: path to adapters/typescript
 ```
 
-**Dev (this repo):** `cd examples/frameworks/typescript && npm install` (links `file:../../../adapters/typescript`).
-
-Optional MCP server wrap (engine TypeScript package, **separate** from this suite). Public npm may 404 until MCP-Bastion publishes it — build from source if needed:
-
-```bash
-# Prefer when published:
-npm install @mcp-bastion/core
-# Fallback:
-# git clone https://github.com/vaquarkhan/MCP-Bastion.git
-# npm install /path/to/MCP-Bastion/packages/core
-# Docs: https://github.com/vaquarkhan/MCP-Bastion/tree/main/packages/core
-```
+Optional MCP wrap from the **engine** repo: `@mcp-bastion/core` (not this suite).
 
 ---
 
 ## 3. Go — module (git tag)
 
 ```bash
-go get github.com/vaquarkhan/mcp-bastion-suite/adapters/go@v0.1.0
+go get github.com/vaquarkhan/mcp-bastion-suite/adapters/go@v0.2.0
 ```
 
 ---
@@ -89,24 +78,20 @@ go get github.com/vaquarkhan/mcp-bastion-suite/adapters/go@v0.1.0
 ```bash
 dotnet nuget add source "https://nuget.pkg.github.com/vaquarkhan/index.json" \
   --name github --username USER --password PAT --store-password-in-clear-text
-dotnet add package McpBastionSuite --version 0.1.0
+dotnet add package McpBastionSuite --version 0.2.0
 ```
-
-Or use the `.nupkg` from the [v0.1.0 release](https://github.com/vaquarkhan/mcp-bastion-suite/releases/tag/v0.1.0).
 
 ---
 
 ## 5. Docker / GHCR / GitHub Action
 
 ```bash
-docker pull ghcr.io/vaquarkhan/mcp-bastion-suite:0.1.0
-# or build locally:
-docker build -t mcp-bastion-suite:local .
-docker run --rm mcp-bastion-suite:local --version
+docker pull ghcr.io/vaquarkhan/mcp-bastion-suite:0.2.0   # after Docker publish
+docker build -t mcp-bastion-suite:local .               # uses requirements/engine.txt (==4.0.0)
 ```
 
 ```yaml
-- uses: vaquarkhan/mcp-bastion-suite@v0.1.0
+- uses: vaquarkhan/mcp-bastion-suite@main
   with:
     command: validate
     config: bastion.yaml
@@ -117,9 +102,9 @@ docker run --rm mcp-bastion-suite:local --version
 ## Publish (maintainers)
 
 ```text
-Actions → Publish language adapters → version X.Y.Z → dry_run false
-Actions → Docker publish → tag X.Y.Z
-git tag adapters/go/vX.Y.Z && git push origin adapters/go/vX.Y.Z
+Actions → Publish language adapters → version 0.2.0 → dry_run true, then false
+git tag adapters/go/v0.2.0 && git push origin adapters/go/v0.2.0
+Actions → Docker publish → tag 0.2.0
 ```
 
 See [PUBLISHING.md](PUBLISHING.md).

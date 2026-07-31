@@ -3,7 +3,7 @@
 **Example:** [examples/frameworks/nestjs](../../examples/frameworks/nestjs/) · Data: `cust_1001`, tickets in `data/support_desk.json`.
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 cd adapters/typescript && npm ci && npm run build
 cd ../../examples/frameworks/nestjs

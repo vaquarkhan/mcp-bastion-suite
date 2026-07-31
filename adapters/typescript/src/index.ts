@@ -34,7 +34,7 @@ export type CliResult = {
 
 const CLI_HINT =
   "Bastion CLI not found. Install the suite (and engine), then ensure it is on PATH:\n" +
-  '  pip install "mcp-bastion-python>=3.3.1,<4"\n' +
+  '  pip install "mcp-bastion-python>=4.0.0,<5"\n' +
   '  pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"\n' +
   "  # or: export MCP_BASTION_SUITE_CMD=/path/to/.venv/bin/mcp-bastion-suite\n" +
   "  # Windows: .venv\\Scripts\\mcp-bastion-suite.exe";
@@ -134,7 +134,7 @@ export class BastionSuite {
     if (options.requireSidecar && !this.sidecarUrl) {
       throw new Error(
         "MCP_BASTION_SIDECAR (or sidecarUrl) is required for sidecar-backed wrap. " +
-          'Start the engine with: pip install "mcp-bastion-python>=3.3.1,<4"',
+          'Start the engine with: pip install "mcp-bastion-python>=4.0.0,<5"',
       );
     }
     this.command = resolveSuiteCommand(options.command);
@@ -187,5 +187,5 @@ export function createBastionSuite(options: BastionSuiteOptions = {}): BastionSu
 }
 
 export function engineUpgradeHint(): string {
-  return 'pip install -U "mcp-bastion-python>=3.3.1,<4"';
+  return 'pip install -U "mcp-bastion-python>=4.0.0,<5"';
 }

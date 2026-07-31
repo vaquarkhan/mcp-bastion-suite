@@ -16,7 +16,7 @@ Adapters are not a second security engine. For significant security capability c
 | Surface | Default |
 |---------|---------|
 | **Reproducible** | [`requirements/engine.txt`](../requirements/engine.txt) pins `mcp-bastion-python==…` for Docker + GitHub Action |
-| **Library range** | `pyproject.toml`: `mcp-bastion-python>=3.3.1,<4` for flexible app installs |
+| **Library range** | `pyproject.toml`: `mcp-bastion-python>=4.0.0,<5` for flexible app installs |
 | **Override** | Docker `--build-arg BASTION_ENGINE_SPEC=…` or Action `engine-spec` input |
 
 Bump the pin intentionally when adopting a new Bastion release; do not rely on silent floating minors in production images.

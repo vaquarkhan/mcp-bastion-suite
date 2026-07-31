@@ -7,7 +7,7 @@ Python can use Bastion **in-process** (full pillars). Sample support-desk data i
 ## Install
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4" mcp
+pip install "mcp-bastion-python>=4.0.0,<5" mcp
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 ```
 

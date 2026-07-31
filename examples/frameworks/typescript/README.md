@@ -3,7 +3,7 @@
 Loads [`data/support_desk.json`](./data/support_desk.json). Bastion engine stays on PyPI (sidecar).
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 mcp-bastion-suite validate --config bastion.yaml
 mkdir -p .bastion/scan
 mcp-bastion-suite scan data/tools.json --format json -o .bastion/scan/tools.json

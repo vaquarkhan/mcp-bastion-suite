@@ -6,7 +6,7 @@
     <RootNamespace>McpBastionSuite</RootNamespace>
     <AssemblyName>McpBastionSuite</AssemblyName>
     <PackageId>McpBastionSuite</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Authors>Vaquar Khan</Authors>
     <Description>.NET connector for MCP-Bastion — delegates to PyPI mcp-bastion-python via mcp-bastion-suite CLI</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

@@ -3,7 +3,7 @@ Support-desk MCP demo with real sample customers/tickets.
 Protected by mcp-bastion-python (PyPI) via bastion.yaml.
 
 Run:
-  pip install "mcp-bastion-python>=3.3.1,<4" mcp
+  pip install "mcp-bastion-python>=4.0.0,<5" mcp
   mcp-bastion-suite validate --config bastion.yaml
   mcp-bastion-suite scan data/tools.json
   python server.py
@@ -26,7 +26,7 @@ try:
     from mcp_bastion import build_middleware_from_config
 except ImportError as exc:  # pragma: no cover
     raise SystemExit(
-        'Install: pip install "mcp-bastion-python>=3.3.1,<4" mcp'
+        'Install: pip install "mcp-bastion-python>=4.0.0,<5" mcp'
     ) from exc
 
 mcp = FastMCP("support-desk-bastion")

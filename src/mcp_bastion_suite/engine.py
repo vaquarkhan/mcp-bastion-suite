@@ -9,7 +9,7 @@ ENGINE_IMPORT = "mcp_bastion"
 
 _INSTALL_HINT = (
     "The Bastion engine must come from PyPI (not vendored in this repo):\n"
-    '  pip install "mcp-bastion-python>=3.3.1,<4"\n'
+    '  pip install "mcp-bastion-python>=4.0.0,<5"\n'
     '  pip install "mcp-bastion-suite"\n'
     "See https://pypi.org/project/mcp-bastion-python/"
 )
@@ -20,16 +20,28 @@ class EngineNotInstalledError(ImportError):
 
 
 def get_engine_version() -> str:
-    """Installed distribution version of mcp-bastion-python."""
+    """Version of the engine that will actually be imported (prefer module over stale dist metadata)."""
+    mod_ver: str | None = None
     try:
-        return version(ENGINE_DIST)
-    except PackageNotFoundError:
-        try:
-            import mcp_bastion
+        import mcp_bastion
 
-            return getattr(mcp_bastion, "__version__", "unknown")
-        except ImportError as exc:
-            raise EngineNotInstalledError(_INSTALL_HINT) from exc
+        raw = getattr(mcp_bastion, "__version__", None)
+        if raw and str(raw) != "unknown":
+            mod_ver = str(raw)
+    except ImportError:
+        pass
+
+    dist_ver: str | None = None
+    try:
+        dist_ver = version(ENGINE_DIST)
+    except PackageNotFoundError:
+        pass
+
+    if mod_ver:
+        return mod_ver
+    if dist_ver:
+        return dist_ver
+    raise EngineNotInstalledError(_INSTALL_HINT)
 
 
 def require_engine() -> None:

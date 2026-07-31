@@ -5,7 +5,7 @@ Use **mcp-bastion-suite** from Cursor, VS Code, Copilot, JetBrains, or terminal 
 ## Rules of the road
 
 1. Never vendor `src/mcp_bastion` from [MCP-Bastion](https://github.com/vaquarkhan/MCP-Bastion) into this repo.
-2. Depend on `mcp-bastion-python>=3.3.1,<4` and upgrade with pip / Dependabot.
+2. Depend on `mcp-bastion-python>=4.0.0,<5` and upgrade with pip / Dependabot.
 3. Share one `bastion.yaml` across languages; use `examples/_shared/data/` for realistic tool demos.
 
 ## Cursor / VS Code

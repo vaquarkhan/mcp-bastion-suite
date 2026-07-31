@@ -3,7 +3,7 @@
 Runnable Maven + Kotlin app (same Java adapter artifact).
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 
 cd adapters/java && mvn -DskipTests install

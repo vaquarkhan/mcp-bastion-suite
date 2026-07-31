@@ -3,7 +3,7 @@
 Thin **CLI wrapper** around [`mcp-bastion-suite`](https://github.com/vaquarkhan/mcp-bastion-suite) → PyPI [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/). Does not reimplement Scan/Enforce; it shells out like the Java/Go/.NET adapters.
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 # Or point at a venv binary:
 # export MCP_BASTION_SUITE_CMD="$PWD/.venv/bin/mcp-bastion-suite"   # Windows: .venv\Scripts\mcp-bastion-suite.exe

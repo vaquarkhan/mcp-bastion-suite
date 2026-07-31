@@ -1,7 +1,7 @@
 # .NET adapter
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install -e ../..
 # Windows tip: set MCP_BASTION_SUITE_CMD to .venv\Scripts\mcp-bastion-suite.exe
 dotnet build McpBastionSuite/McpBastionSuite.csproj

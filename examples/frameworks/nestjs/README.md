@@ -3,7 +3,7 @@
 Minimal Nest application context: `BastionService` runs CLI `validate`/`scan`; `SupportDeskService` loads CRM JSON.
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 
 cd adapters/typescript && npm ci && npm run build

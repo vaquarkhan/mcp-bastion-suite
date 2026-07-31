@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Use the latest **mcp-bastion-suite** release together with a supported [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/) range (`>=3.3.1,<4` unless otherwise noted).
+Use the latest **mcp-bastion-suite** release together with a supported [`mcp-bastion-python`](https://pypi.org/project/mcp-bastion-python/) range (`>=4.0.0,<5` unless otherwise noted).
 
 Security **enforcement** lives in the engine (MCP-Bastion / PyPI). This repo only ships connectors.
 

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mcp-bastion-suite"
-version = "0.1.0"
+version = "0.2.0"
 description = "Multi-language MCP-Bastion connectors — adapters and shared bastion.yaml over the PyPI mcp-bastion-python engine (engine is never vendored here)."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -31,16 +31,16 @@ classifiers = [
 ]
 dependencies = [
   # Engine always from PyPI — MCP-Bastion releases flow here automatically.
-  # Bump the lower bound when adopting new Bastion majors; keep <4 until ready.
-  "mcp-bastion-python>=3.3.1,<4",
+  # Bump the lower bound when adopting new Bastion majors; keep <5 until ready for 5.x.
+  "mcp-bastion-python>=4.0.0,<5",
   "pyyaml>=6.0",
 ]
 
 [project.optional-dependencies]
 # Mirror common Bastion extras so suite installs can pull matching engine features.
-policy = ["mcp-bastion-python[policy]>=3.3.1,<4"]
-dashboard = ["mcp-bastion-python[dashboard]>=3.3.1,<4"]
-redis = ["mcp-bastion-python[redis]>=3.3.1,<4"]
+policy = ["mcp-bastion-python[policy]>=4.0.0,<5"]
+dashboard = ["mcp-bastion-python[dashboard]>=4.0.0,<5"]
+redis = ["mcp-bastion-python[redis]>=4.0.0,<5"]
 dev = [
   "pytest>=7.0.0",
   "pytest-asyncio>=0.21.0",

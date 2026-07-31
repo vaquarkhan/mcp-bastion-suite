@@ -44,4 +44,4 @@ def test_e2e_engine_semver_floor():
     from mcp_bastion_suite.engine import get_engine_version
 
     ver = Version(get_engine_version())
-    assert ver >= Version("3.3.1"), f"engine {ver} below required floor"
+    assert ver >= Version("4.0.0"), f"engine {ver} below required floor 4.0.0"

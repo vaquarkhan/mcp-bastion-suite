@@ -3,7 +3,7 @@
 **Java adapter + Bastion proxy.** Example: [examples/frameworks/java](../../examples/frameworks/java/).
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 cd examples/frameworks/java
 mcp-bastion-suite validate --config bastion.yaml

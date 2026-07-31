@@ -27,7 +27,7 @@ Each framework pack copies this data under its own `data/` folder.
 | [frameworks/rust/](frameworks/rust/) | Rust | [rust](../docs/tutorials/rust.md) |
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 mcp-bastion-suite validate --config examples/frameworks/<lang>/bastion.yaml
 mcp-bastion-suite scan examples/frameworks/<lang>/data/tools.json

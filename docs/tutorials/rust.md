@@ -3,7 +3,7 @@
 YAML + CLI only — Bastion stays on PyPI. Data: [examples/frameworks/rust/data](../../examples/frameworks/rust/data/).
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 cd examples/frameworks/rust
 bash validate.sh
 # or:

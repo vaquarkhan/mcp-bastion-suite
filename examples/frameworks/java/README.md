@@ -3,7 +3,7 @@
 Runnable Maven app that calls the suite adapter (`validate` + `scan`) and prints `cust_1001`.
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 
 # from repo root

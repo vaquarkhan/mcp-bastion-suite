@@ -1,7 +1,7 @@
 # Go adapter
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install -e ../..
 # Optional: export MCP_BASTION_SUITE_CMD=$PWD/.venv/bin/mcp-bastion-suite
 go test ./...

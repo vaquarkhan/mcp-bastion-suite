@@ -3,7 +3,7 @@
 Uses the **Java adapter** (`mcp-bastion-suite` on Maven). Example: [examples/frameworks/kotlin](../../examples/frameworks/kotlin/).
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 cd examples/frameworks/kotlin
 mcp-bastion-suite validate --config bastion.yaml

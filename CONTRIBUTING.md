@@ -12,7 +12,7 @@ Thanks for helping with **mcp-bastion-suite** — multi-language connectors for 
 ## Dev setup
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install -e ".[dev]"
 pytest -q
 mcp-bastion-suite --version

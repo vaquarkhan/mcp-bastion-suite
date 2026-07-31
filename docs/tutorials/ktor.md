@@ -3,7 +3,7 @@
 Kotlin HTTP/MCP via Ktor — same Bastion policy + PyPI engine as other JVM stacks.
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 cd examples/frameworks/kotlin
 mcp-bastion-suite validate --config bastion.yaml
 mcp-bastion-suite scan data/tools.json

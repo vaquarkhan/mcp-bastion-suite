@@ -96,7 +96,7 @@ func findInVenv() string {
 
 func cliMissingMessage() string {
 	return "Bastion CLI not found. Install the suite and put it on PATH, or set MCP_BASTION_SUITE_CMD:\n" +
-		`  pip install "mcp-bastion-python>=3.3.1,<4"` + "\n" +
+		`  pip install "mcp-bastion-python>=4.0.0,<5"` + "\n" +
 		`  pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"` + "\n" +
 		"  # Windows: .venv\\Scripts\\mcp-bastion-suite.exe"
 }
@@ -161,5 +161,5 @@ func (s *Suite) Run(ctx context.Context, args ...string) (Result, error) {
 
 // EngineUpgradeHint documents how Bastion updates flow from PyPI.
 func EngineUpgradeHint() string {
-	return `pip install -U "mcp-bastion-python>=3.3.1,<4"`
+	return `pip install -U "mcp-bastion-python>=4.0.0,<5"`
 }

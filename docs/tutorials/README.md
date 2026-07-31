@@ -10,7 +10,7 @@ Same coverage goal as [mcp-test-suite tutorials](https://github.com/vaquarkhan/m
 ## Prereq (all tutorials)
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install "git+https://github.com/vaquarkhan/mcp-bastion-suite.git"
 mcp-bastion-suite --version
 ```

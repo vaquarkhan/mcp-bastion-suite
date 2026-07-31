@@ -9,7 +9,7 @@
 
 ## Do
 
-- Depend on PyPI: `mcp-bastion-python>=3.3.1,<4`
+- Depend on PyPI: `mcp-bastion-python>=4.0.0,<5`
 - Share `bastion.yaml` + `examples/_shared/data/support_desk.json`
 - Forward CLI work through `mcp-bastion-suite` → engine
 - Keep adapters thin (no reimplemented pillars)

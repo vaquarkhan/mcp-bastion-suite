@@ -1,8 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- Adopt PyPI engine **mcp-bastion-python 4.x** (`>=4.0.0,<5`; pin `requirements/engine.txt` → `==4.0.0`).
+- Document full publish matrix (Maven / npm / NuGet / Go / GHCR) in `docs/PUBLISHING.md`.
+
 ## 0.1.0
 
-- Initial multi-language connector scaffold over PyPI `mcp-bastion-python>=3.3.1,<4`.
+- Initial multi-language connector scaffold over PyPI `mcp-bastion-python`.
 - CLI forwards to the engine; adapters for TypeScript, Java, Go, .NET.
 - Docker + GitHub Action install the engine from PyPI only.
 - Docs: tutorials matching mcp-test-suite coverage (YAML, Python, FastMCP, FastAPI, TypeScript, NestJS, Express, Fastify, Java, Spring Boot, Spring AI, Quarkus, Micronaut, Kotlin, Kotlin Spring, Ktor, Go, .NET, Rust, proxy).

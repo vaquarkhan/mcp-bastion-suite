@@ -3,7 +3,7 @@
 ## 1. Install engine from PyPI + suite
 
 ```bash
-pip install "mcp-bastion-python>=3.3.1,<4"
+pip install "mcp-bastion-python>=4.0.0,<5"
 pip install -e .
 mcp-bastion-suite --version
 ```
