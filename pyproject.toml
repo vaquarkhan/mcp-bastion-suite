@@ -32,15 +32,15 @@ classifiers = [
 dependencies = [
   # Engine always from PyPI — MCP-Bastion releases flow here automatically.
   # Bump the lower bound when adopting new Bastion majors; keep <5 until ready for 5.x.
-  "mcp-bastion-python>=4.0.0,<5",
+  "mcp-bastion-python>=4.0.0,<6",
   "pyyaml>=6.0",
 ]
 
 [project.optional-dependencies]
 # Mirror common Bastion extras so suite installs can pull matching engine features.
-policy = ["mcp-bastion-python[policy]>=4.0.0,<5"]
-dashboard = ["mcp-bastion-python[dashboard]>=4.0.0,<5"]
-redis = ["mcp-bastion-python[redis]>=4.0.0,<5"]
+policy = ["mcp-bastion-python[policy]>=4.0.0,<6"]
+dashboard = ["mcp-bastion-python[dashboard]>=4.0.0,<6"]
+redis = ["mcp-bastion-python[redis]>=4.0.0,<6"]
 dev = [
   "pytest>=7.0.0",
   "pytest-asyncio>=0.21.0",
